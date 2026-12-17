@@ -1,5 +1,8 @@
 const I18N = window.PORTFOLIO_I18N;
 const T = (key, ...args) => (I18N ? I18N.t(key, ...args) : null);
+const trackEvent = (name, params) => {
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch {}
+};
 const clock = document.querySelector('time');
 const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', timeStyle: 'medium', hour12: false });
 function updateClock() {
@@ -340,7 +343,14 @@ addEventListener('portfolio:langchange', updateClock);
             <img src="${esc(fallbackSrc)}" alt="${esc(item.title)}" width="1280" height="720" loading="lazy" />
             <div class="still-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></i></div>
             <span class="${isAR(item.title) ? 'ar' : ''}"><small>${esc(cat)} · ${esc(item.duration || '01:00')}</small>${esc(item.title)}</span>`;
-          btn.addEventListener('click', () => openModal(item));
+          btn.addEventListener('click', () => {
+            trackEvent('open_project', {
+              project_title: item.title || '',
+              category: item.cat || '',
+              source: 'service_page',
+            });
+            openModal(item);
+          });
           bindSfx(btn);
           gallery.appendChild(btn);
 

@@ -4,9 +4,13 @@
   if (!D) return;
   const I18N = window.PORTFOLIO_I18N;
   const T = (key, ...args) => (I18N ? I18N.t(key, ...args) : key);
+  const trackEvent = (name, params) => {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch {}
+  };
   const onLangRefresh = [];
-  addEventListener('portfolio:langchange', () => {
+  addEventListener('portfolio:langchange', (e) => {
     onLangRefresh.forEach(fn => { try { fn(); } catch {} });
+    trackEvent('language_switch', { language: e?.detail?.lang || document.documentElement.lang || '' });
   });
 
   const IS_MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 860;
@@ -1419,6 +1423,11 @@
 
   const openModal = (item, isVertical = false) => {
     if (!modal || !mWrap) return;
+    trackEvent(item?.cat === 'showreel' ? 'play_showreel' : 'open_project', {
+      project_title: item?.title || '',
+      category: item?.cat || '',
+      aspect: isVertical ? '9:16' : '16:9',
+    });
     lastFocusedEl = document.activeElement;
     cinemaOpen = true;
     syncHeroEmbed();
@@ -2072,6 +2081,18 @@
     renderContactLists();
     onLangRefresh.push(renderContactLists);
 
+    [reachList, socialList].forEach(listEl => {
+      listEl?.addEventListener('click', e => {
+        const a = e.target?.closest?.('a.cs2');
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (href.includes('wa.me/')) trackEvent('whatsapp_click', { source: 'contact_card' });
+        else if (href.startsWith('tel:')) trackEvent('contact_click', { method: 'phone' });
+        else if (href.startsWith('mailto:')) trackEvent('contact_click', { method: 'email' });
+        else if (href.includes('instagram.com')) trackEvent('contact_click', { method: 'instagram' });
+      });
+    });
+
     const form = document.getElementById('brief-form');
     const statusEl = document.getElementById('bf-status');
     if (form) {
@@ -2104,6 +2125,7 @@
         msgEl?.removeAttribute('aria-invalid');
         const text = T('bfWaPrompt', D.fullName, name, type, msg);
         if (c.whatsappNumber) {
+          trackEvent('whatsapp_click', { source: 'project_brief', project_type: type });
           const url = `https://wa.me/${encodeURIComponent(c.whatsappNumber)}?text=${encodeURIComponent(text)}`;
           window.open(url, '_blank', 'noopener');
           if (statusEl) {
