@@ -726,8 +726,10 @@
         const f = document.createElement('iframe');
         f.allow = 'autoplay; fullscreen';
         f.title = 'Hero background showreel';
+        f.style.background = '#060509';
+        f.style.backgroundColor = '#060509';
         f.src = source.vimeoId
-          ? `https://player.vimeo.com/video/${encodeURIComponent(source.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&dnt=1`
+          ? `https://player.vimeo.com/video/${encodeURIComponent(source.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&api=1&dnt=1`
           : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(source.youtubeId)}&controls=0&modestbranding=1&rel=0`;
         let heroShown = false;
         let showFallback = 0;
@@ -753,7 +755,7 @@
                 postHero('addEventListener', 'play');
                 postHero('addEventListener', 'timeupdate');
                 postHero('play');
-              } else if (msg.event === 'play' || msg.event === 'timeupdate') {
+              } else if (msg.event === 'play' || (msg.event === 'timeupdate' && (!msg.data || msg.data.seconds >= 0))) {
                 showHero();
               }
             } catch {}
@@ -762,7 +764,7 @@
             postHero('addEventListener', 'play');
             postHero('addEventListener', 'timeupdate');
             postHero('play');
-            showFallback = setTimeout(showHero, 1500);
+            showFallback = setTimeout(showHero, 8000);
           });
         } else {
           f.addEventListener('load', showHero);
@@ -1093,19 +1095,31 @@
 
     const runners = [];
     const visibleShots = new Set();
+    const hydrateShotLayer = (el) => {
+      if (el?.tagName === 'IFRAME' && !el.getAttribute('src') && el.dataset.src) {
+        el.setAttribute('src', el.dataset.src);
+      }
+    };
     const shotObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) visibleShots.add(entry.target);
-        else visibleShots.delete(entry.target);
+        const fig = entry.target;
+        if (entry.isIntersecting) {
+          visibleShots.add(fig);
+          if (fig.__onShotEnter) fig.__onShotEnter();
+        } else {
+          visibleShots.delete(fig);
+          if (fig.__onShotLeave) fig.__onShotLeave();
+        }
       }
-    });
+    }, { rootMargin: '200px 0px' });
 
     D.shots.forEach((shot, shotIdx) => {
       const curShot = () => D.shots?.[shotIdx] || shot;
       const renderLayer = (side, vimeoId, mp4Url, label, cropTb = false) => {
         const cls = `sh-v sh-${side}${cropTb ? ' crop-tb' : ''}`;
         if (vimeoId) {
-          return `<iframe class="${cls}" src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}?background=1&autoplay=1&loop=1&muted=1&autopause=0&transparent=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="${esc(shot.name)}: ${label}"></iframe>`;
+          const vSrc = `https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&autopause=0&transparent=0&api=1&dnt=1`;
+          return `<iframe class="${cls}" data-src="${vSrc}" loading="lazy" style="background:#060509" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="${esc(shot.name)}: ${label}"></iframe>`;
         }
         if (mp4Url) {
           return `<video class="${cls}" src="${esc(mp4Url)}" muted autoplay loop playsinline preload="metadata"></video>`;
@@ -1117,7 +1131,8 @@
       const hasStages = !!(shot.hasStages && steps.length);
       const customStepLayers = hasStages ? steps.map((st, idx) => {
         if (st.vimeoId) {
-          return `<iframe class="sh-v sh-stage-layer" data-stage-idx="${idx}" src="https://player.vimeo.com/video/${encodeURIComponent(st.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&autopause=0&transparent=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="${esc(shot.name)}: ${esc(st.title)}"></iframe>`;
+          const sSrc = `https://player.vimeo.com/video/${encodeURIComponent(st.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&autopause=0&transparent=0&api=1&dnt=1`;
+          return `<iframe class="sh-v sh-stage-layer" data-stage-idx="${idx}" data-src="${sSrc}" loading="lazy" style="background:#060509" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="${esc(shot.name)}: ${esc(st.title)}"></iframe>`;
         }
         if (st.mp4Url) {
           return `<video class="sh-v sh-stage-layer" data-stage-idx="${idx}" src="${esc(st.mp4Url)}" muted autoplay loop playsinline preload="metadata"></video>`;
@@ -1239,10 +1254,16 @@
         [elBefore, elAfter, stagesCv, ...customLayers].forEach(el => el?.classList.remove('sh-layer-on'));
         const st = steps[idx];
         const customEl = customLayers.find(el => Number(el.dataset.stageIdx) === idx);
-        if (st?.source === 'before' && elBefore) elBefore.classList.add('sh-layer-on');
-        else if (st?.source === 'after' && elAfter) elAfter.classList.add('sh-layer-on');
-        else if (customEl) customEl.classList.add('sh-layer-on');
-        else if (stagesCv) {
+        if (st?.source === 'before' && elBefore) {
+          hydrateShotLayer(elBefore);
+          elBefore.classList.add('sh-layer-on');
+        } else if (st?.source === 'after' && elAfter) {
+          hydrateShotLayer(elAfter);
+          elAfter.classList.add('sh-layer-on');
+        } else if (customEl) {
+          hydrateShotLayer(customEl);
+          customEl.classList.add('sh-layer-on');
+        } else if (stagesCv) {
           stagesCv.classList.add('sh-layer-on');
           if (stagesCtx) drawScene(stagesCtx, 960, 540, shot.mode, true, performance.now() / 1000, idx);
         }
@@ -1310,6 +1331,23 @@
         }
       });
 
+      fig.__onShotEnter = () => {
+        hydrateShotLayer(elBefore);
+        hydrateShotLayer(elAfter);
+        if (playing) {
+          syncLayerPlayback(elBefore, true);
+          syncLayerPlayback(elAfter, true);
+        }
+        if (staging) {
+          const activeCustom = customLayers.find(el => el.classList.contains('sh-layer-on'));
+          if (activeCustom) syncLayerPlayback(activeCustom, true);
+        }
+      };
+      fig.__onShotLeave = () => {
+        syncLayerPlayback(elBefore, false);
+        syncLayerPlayback(elAfter, false);
+        customLayers.forEach(layer => syncLayerPlayback(layer, false));
+      };
       shotObserver.observe(fig);
       runners.push((dt, t) => {
         if (!visibleShots.has(fig)) return;
@@ -1548,39 +1586,96 @@
     if (item.vimeoId) {
       const key = item.vimeoHash ? `${item.vimeoId}/${item.vimeoHash}` : String(item.vimeoId);
       const cached = vimeoThumbCache.get(key);
-      const src = typeof cached === 'string' ? cached : `https://vumbnail.com/${encodeURIComponent(item.vimeoId)}.jpg`;
-      return `background-image:url('${esc(src)}'), ${grad}`;
+      if (typeof cached === 'string') return `background-image:url('${esc(cached)}'), ${grad}`;
+      return `background: ${grad}`;
     }
     return `background: ${grad}`;
   };
 
-  /* Fetch latest live thumbnail directly from Vimeo oEmbed so thumbnail updates appear on reload */
+  /* Lazily hydrate card thumbnails near viewport so Hero video buffers first without network contention */
+  const thumbQueue = [];
+  let thumbInFlight = 0;
+  let thumbBootUnlocked = false;
+  setTimeout(() => {
+    thumbBootUnlocked = true;
+    drainThumbQueue();
+  }, 900);
+
+  function drainThumbQueue() {
+    if (!thumbBootUnlocked) return;
+    while (thumbInFlight < 4 && thumbQueue.length) {
+      const job = thumbQueue.shift();
+      if (!job) continue;
+      thumbInFlight++;
+      job().finally(() => {
+        thumbInFlight--;
+        drainThumbQueue();
+      });
+    }
+  }
+
+  const thumbLazyTasks = new WeakMap();
+  const thumbObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      thumbObserver.unobserve(el);
+      const run = thumbLazyTasks.get(el);
+      if (run) {
+        thumbLazyTasks.delete(el);
+        run();
+      }
+    }
+  }, { rootMargin: '360px 0px' });
+
+  /* Fetch live thumbnail from Vimeo oEmbed on-demand with caching & bounded concurrency */
   const hydrateLiveVimeoThumb = (thumbEl, item, idx) => {
     if (!thumbEl || item.thumbUrl || !item.vimeoId) return;
     const id = String(item.vimeoId);
     const key = item.vimeoHash ? `${id}/${item.vimeoHash}` : id;
+    const grad = thumbGradFor(item, idx);
     const applyUrl = (url) => {
       if (url && thumbEl.isConnected) {
-        thumbEl.style.backgroundImage = `url('${url.replace(/'/g, '%27')}'), ${thumbGradFor(item, idx)}`;
+        thumbEl.style.backgroundImage = `url('${url.replace(/'/g, '%27')}'), ${grad}`;
       }
     };
     const cached = vimeoThumbCache.get(key);
     if (typeof cached === 'string') { applyUrl(cached); return; }
-    let req = cached;
-    if (!req) {
-      const vimeoUrl = item.vimeoHash ? `https://vimeo.com/${id}/${item.vimeoHash}` : `https://vimeo.com/${id}`;
-      const target = encodeURIComponent(vimeoUrl);
-      req = fetch(`https://vimeo.com/api/oembed.json?url=${target}&width=1280`, { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => {
-          const url = d && d.thumbnail_url ? d.thumbnail_url : null;
-          if (url) vimeoThumbCache.set(key, url);
-          return url;
-        })
-        .catch(() => null);
+
+    thumbLazyTasks.set(thumbEl, () => {
+      if (!thumbEl.isConnected) return;
+      const c2 = vimeoThumbCache.get(key);
+      if (typeof c2 === 'string') { applyUrl(c2); return; }
+      applyUrl(`https://vumbnail.com/${encodeURIComponent(id)}.jpg`);
+      if (c2 && typeof c2.then === 'function') {
+        c2.then(applyUrl);
+        return;
+      }
+      let resolveReq;
+      const req = new Promise(res => { resolveReq = res; });
       vimeoThumbCache.set(key, req);
-    }
-    if (req && typeof req.then === 'function') req.then(applyUrl);
+      thumbQueue.push(() => {
+        const vimeoUrl = item.vimeoHash ? `https://vimeo.com/${id}/${item.vimeoHash}` : `https://vimeo.com/${id}`;
+        const target = encodeURIComponent(vimeoUrl);
+        return fetch(`https://vimeo.com/api/oembed.json?url=${target}&width=1280`, { cache: 'no-store' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => {
+            const url = d && d.thumbnail_url ? d.thumbnail_url : null;
+            if (url) vimeoThumbCache.set(key, url);
+            else vimeoThumbCache.delete(key);
+            resolveReq(url);
+            return url;
+          })
+          .catch(() => {
+            vimeoThumbCache.delete(key);
+            resolveReq(null);
+            return null;
+          });
+      });
+      req.then(applyUrl);
+      drainThumbQueue();
+    });
+    thumbObserver.observe(thumbEl);
   };
 
   const cardArtSvg = (idx) => {
