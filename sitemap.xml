@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zakariacuts.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakariacuts.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakariacuts.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakariacuts.com/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zakariacuts.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakariacuts.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakariacuts.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakariacuts.com/" />
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>

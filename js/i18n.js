@@ -584,7 +584,7 @@
   };
 
   const UI_AR = {
-    metaTitleIndex: 'Zakaria Sirin - Video Editing, VFX, Motion Graphics, AI',
+    metaTitleIndex: 'زكريا سيرين (Zakaria Cuts) — مونتير فيديو وموشن جرافيك وVFX وفيديو AI في السعودية',
     metaDescIndex: 'معرض أعمال ما بعد الإنتاج السينمائي: Video Editing، Motion Graphics، VFX، Color Grading، وAI Video.',
     skip: 'تخطي إلى المحتوى',
     npPrefix: 'يُعرض الآن:',
@@ -909,6 +909,16 @@
   };
 
   let currentLang = (() => {
+    if (document.documentElement.dataset.entryLang === 'ar') {
+      try {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (q !== 'en') {
+          localStorage.setItem(STORAGE_KEY, 'ar');
+          return 'ar';
+        }
+      } catch {}
+      return 'ar';
+    }
     try {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'ar' || q === 'en') {
@@ -1051,6 +1061,7 @@
 
     const loc = document.querySelector('.hero .location');
     const h1 = document.querySelector('.hero h1');
+    if (!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
     if (lang === 'ar') {
       saveText(loc, UI_AR.svcPage.location);
       saveText(h1, pageAr.title);
@@ -1058,8 +1069,8 @@
     } else {
       restoreText(loc);
       restoreText(h1);
-      if (EN_DATA && document.title) {
-        document.title = `${document.querySelector('dl dd')?.textContent || h1?.textContent || 'Services'} | Zakaria Sirin`;
+      if (document.documentElement.dataset.enTitle) {
+        document.title = document.documentElement.dataset.enTitle;
       }
     }
 
@@ -1268,7 +1279,7 @@
     });
 
     document.querySelectorAll('#services .sc-card').forEach(card => {
-      const href = card.getAttribute('href');
+      const href = (card.getAttribute('href') || '').replace(/^\.\.\//, '');
       const cardData = UI_AR.servicesCards[href];
       if (!cardData) return;
       const nm = card.querySelector('.sc-name');
@@ -1407,7 +1418,14 @@
   window.PORTFOLIO_I18N = {
     getLang: () => currentLang,
     setLang: (lang) => applyAll(lang, true),
-    toggleLang: () => applyAll(currentLang === 'ar' ? 'en' : 'ar', true),
+    toggleLang: () => {
+      if (document.documentElement.dataset.entryLang === 'ar' && currentLang === 'ar') {
+        try { localStorage.setItem(STORAGE_KEY, 'en'); } catch {}
+        location.href = '../';
+        return;
+      }
+      applyAll(currentLang === 'ar' ? 'en' : 'ar', true);
+    },
     applyData,
     t,
   };

@@ -12,6 +12,8 @@
   const IS_MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 860;
   document.body.classList.add(IS_MOBILE ? 'exp-mobile' : 'exp-desktop');
 
+  const ASSET_BASE = window.PORTFOLIO_BASE || '';
+  const resPath = p => (!p || /^(?:https?:|data:|\/|\.\.\/)/i.test(p)) ? p : (ASSET_BASE + p);
   const pad = n => String(n).padStart(2, '0');
   const isAR = s => /[\u0600-\u06FF]/.test(String(s || ''));
   const esc = s => String(s ?? '')
@@ -798,7 +800,7 @@
         const pWrap = document.getElementById('ab-portrait');
         if (pWrap) {
           if (ab.portraitUrl) {
-            pWrap.innerHTML = `<img src="${esc(ab.portraitUrl)}" alt="${esc(name)}" width="180" height="240" loading="lazy" />`;
+            pWrap.innerHTML = `<img src="${esc(resPath(ab.portraitUrl))}" alt="${esc(name)}" width="180" height="240" loading="lazy" />`;
           } else {
             pWrap.innerHTML = `
               <svg viewBox="0 0 220 220" fill="none" aria-label="${esc(name)}">
@@ -1854,7 +1856,7 @@
 
     const makeRow = (arr) => [...arr, ...arr].map(c => {
       const mark = c.logo
-        ? `<span class="cc-m cc-has-logo"><img class="cc-logo" src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="eager" decoding="async" /></span>`
+        ? `<span class="cc-m cc-has-logo"><img class="cc-logo" src="${esc(resPath(c.logo))}" alt="${esc(c.name)} logo" loading="eager" decoding="async" /></span>`
         : `<span class="cc-m cc-empty" aria-hidden="true"></span>`;
       return `<div class="cc">${mark}<span class="cc-n">${esc(c.name)}</span></div>`;
     }).join('');
