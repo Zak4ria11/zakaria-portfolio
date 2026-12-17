@@ -267,11 +267,11 @@ header > nav, body > nav {
 /* Hero */
 #hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: 56px; }
 .exp-mobile #hero { align-items: flex-end; padding: 72px 0 96px; }
-.h-vbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.h-vbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #060509; }
 .h-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .78; }
 .h-vbg iframe, .h-vbg video, .h-vbg .h-bg-img {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  pointer-events: none; border: none; opacity: 0; transition: opacity 1.4s ease;
+  position: absolute; top: 50%; left: 50%; transform: translate3d(-50%, -50%, 0);
+  pointer-events: none; border: none; opacity: 0; transition: opacity .75s ease; background: #060509;
 }
 .h-vbg iframe {
   width: min(100%, 177.78vh); height: min(100%, 56.25vw);
@@ -284,13 +284,14 @@ header > nav, body > nav {
 }
 .h-vbg iframe.rdy, .h-vbg video.rdy, .h-vbg .h-bg-img.rdy { opacity: var(--hero-bg-op, .65); }
 .h-aurora {
-  position: absolute; inset: -20%; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+  position: absolute; inset: -12%; z-index: 3; pointer-events: none;
   background:
-    radial-gradient(38% 42% at 22% 30%, rgba(255, 46, 151, .48), transparent 60%),
-    radial-gradient(34% 40% at 78% 28%, rgba(47, 240, 255, .3), transparent 60%),
-    radial-gradient(46% 50% at 60% 82%, rgba(185, 255, 46, .24), transparent 62%),
-    radial-gradient(40% 45% at 12% 78%, rgba(164, 75, 255, .3), transparent 60%);
-  filter: blur(36px); animation: auroraDrift 22s ease-in-out infinite;
+    radial-gradient(42% 46% at 22% 30%, rgba(255, 46, 151, .22), transparent 65%),
+    radial-gradient(38% 44% at 78% 28%, rgba(47, 240, 255, .14), transparent 65%),
+    radial-gradient(48% 52% at 60% 82%, rgba(185, 255, 46, .11), transparent 68%),
+    radial-gradient(42% 48% at 12% 78%, rgba(164, 75, 255, .15), transparent 65%);
+  animation: auroraDrift 26s ease-in-out infinite;
+  will-change: transform;
 }
 @keyframes auroraDrift {
   0%, 100% { transform: translate(0, 0) scale(1); }
@@ -1296,8 +1297,8 @@ footer { position: relative; background: var(--ch); border-top: 1px solid var(--
     background: linear-gradient(to top, rgba(16, 17, 24, .56) 0%, rgba(16, 17, 24, .16) 52%, rgba(16, 17, 24, .32) 100%);
   }
   .h-vig {
-    box-shadow: inset 0 0 120px 30px rgba(245, 247, 252, .26), inset 0 0 46px rgba(255, 255, 255, .18);
-    background: radial-gradient(ellipse 70% 62% at 50% 48%, rgba(255, 255, 255, .03) 38%, rgba(235, 238, 248, .24) 100%);
+    box-shadow: inset 0 0 110px 24px rgba(6, 5, 9, .55);
+    background: radial-gradient(ellipse 75% 65% at 50% 48%, transparent 45%, rgba(6, 5, 9, .38) 100%);
   }
   .ab-face { align-self: flex-start; width: clamp(150px, 40vw, 190px); }
   .sh-steps { position: static; margin-top: 6px; gap: 4px; }

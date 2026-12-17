@@ -727,13 +727,47 @@
         f.allow = 'autoplay; fullscreen';
         f.title = 'Hero background showreel';
         f.src = source.vimeoId
-          ? `https://player.vimeo.com/video/${encodeURIComponent(source.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&dnt=1`
+          ? `https://player.vimeo.com/video/${encodeURIComponent(source.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&dnt=1`
           : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(source.youtubeId)}&controls=0&modestbranding=1&rel=0`;
-        f.addEventListener('load', () => markReady(f));
-        let heroVisible = true;
-        const postHero = (method) => {
-          try { f.contentWindow?.postMessage(JSON.stringify({ method }), '*'); } catch {}
+        let heroShown = false;
+        let showFallback = 0;
+        const showHero = () => {
+          if (heroShown) return;
+          heroShown = true;
+          clearTimeout(showFallback);
+          markReady(f);
         };
+        const postHero = (method, value) => {
+          try {
+            const payload = value !== undefined ? { method, value } : { method };
+            f.contentWindow?.postMessage(JSON.stringify(payload), '*');
+          } catch {}
+        };
+        if (source.vimeoId) {
+          addEventListener('message', (ev) => {
+            if (ev.source !== f.contentWindow) return;
+            try {
+              const msg = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
+              if (!msg) return;
+              if (msg.event === 'ready') {
+                postHero('addEventListener', 'play');
+                postHero('addEventListener', 'timeupdate');
+                postHero('play');
+              } else if (msg.event === 'play' || msg.event === 'timeupdate') {
+                showHero();
+              }
+            } catch {}
+          });
+          f.addEventListener('load', () => {
+            postHero('addEventListener', 'play');
+            postHero('addEventListener', 'timeupdate');
+            postHero('play');
+            showFallback = setTimeout(showHero, 1500);
+          });
+        } else {
+          f.addEventListener('load', showHero);
+        }
+        let heroVisible = true;
         syncHeroEmbed = () => {
           if (cinemaOpen) {
             if (f.isConnected) f.remove();
@@ -1840,8 +1874,13 @@
       addH(d);
     });
 
+    let pipeVisible = false;
+    const pipeSec = document.getElementById('pipeline');
+    if (pipeSec) {
+      new IntersectionObserver(([e]) => { pipeVisible = e.isIntersecting; }).observe(pipeSec);
+    }
     setInterval(() => {
-      if (!paused && !isMotionOff()) {
+      if (pipeVisible && !paused && !isMotionOff()) {
         progress = (progress + 0.0045) % 1;
         renderPipe(progress);
       }
