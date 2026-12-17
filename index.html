@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zakaria Sirin - Video Editing, VFX, Motion Graphics, AI</title>
+  <meta name="description" content="Cinematic video post-production portfolio: video editing, motion graphics, VFX, color grading, and AI video." />
+  <meta name="theme-color" content="#060509" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="shortcut icon" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zakaria Sirin" />
+  <meta property="og:title" content="Zakaria Sirin - Video Editing, VFX, Motion Graphics, AI" />
+  <meta property="og:description" content="Cinematic video post-production portfolio: video editing, motion graphics, VFX, color grading, and AI video. Based in Indonesia, available worldwide." />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zakaria Sirin - Video Editing, VFX, Motion Graphics, AI" />
+  <meta name="twitter:description" content="Cinematic video post-production portfolio: video editing, motion graphics, VFX, color grading, and AI video." />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;600;700&family=Oswald:wght@300;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/studio.css?v=v55" />
+  <noscript><style>#ldr { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="prog" aria-hidden="true"></div>
+  <div id="phd" aria-hidden="true"></div>
+
+  <!-- Now Playing Floating HUD -->
+  <div id="np" role="complementary" aria-label="Now playing">
+    NOW PLAYING: <b id="np-label">OPENING SEQUENCE</b>
+  </div>
+
+  <!-- Preloader -->
+  <div id="ldr" aria-hidden="true">
+    <div class="l-tc" id="l-tc">00:00:00:00</div>
+    <div class="l-face-wrap">
+      <img class="l-face-img" id="l-face-img" src="assets/Zakaria.png" alt="Zakaria Sirin" width="164" height="164" />
+    </div>
+    <div class="l-logo" id="l-logo">Zakaria <b>Sirin</b></div>
+    <div class="l-wave" id="l-wave"></div>
+    <div class="l-bar">
+      <div class="l-rail"><div class="l-fill" id="l-fill"></div></div>
+      <div class="l-foot"><span id="l-say">READING TIMELINE</span><span id="l-pct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header>
+    <nav aria-label="Main">
+      <a href="#hero" class="n-logo">
+        <span class="n-type" id="n-type">Zakaria <b>Sirin</b></span>
+      </a>
+      <ul class="n-links">
+        <li><a href="#philosophy">ABOUT</a></li>
+        <li><a href="#shots">VFX</a></li>
+        <li><a href="#work">WORK</a></li>
+        <li><a href="#ai">SHORT-FORM ADS</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#pipeline">PIPELINE</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+      <div class="n-right">
+        <button type="button" class="n-lang" id="lang-toggle" aria-pressed="false" title="Switch language / تغيير اللغة" aria-label="Switch language to Arabic">
+          <span class="nl-en">EN</span><span class="nl-sep" aria-hidden="true">/</span><span class="nl-ar" lang="ar">عربي</span>
+        </button>
+        <button type="button" class="n-mot on" id="motion-toggle" aria-pressed="true" title="Toggle motion effects">
+          MOTION: <span id="motion-state">ON</span>
+        </button>
+        <button type="button" class="n-sfx on" id="sfx-toggle" aria-pressed="true" title="Toggle subtle UI sound">
+          SFX: <span id="sfx-state">ON</span>
+        </button>
+        <div class="n-clock" id="n-clock" aria-label="Local studio time">
+          <span class="nc-orb" id="nc-orb">
+            <svg viewBox="0 0 24 24">
+              <g class="nc-sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <g class="nc-rays">
+                  <line x1="12" y1="1.5" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22.5"></line>
+                  <line x1="1.5" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22.5" y2="12"></line>
+                  <line x1="4.6" y1="4.6" x2="6.4" y2="6.4"></line><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"></line>
+                  <line x1="4.6" y1="19.4" x2="6.4" y2="17.6"></line><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"></line>
+                </g>
+              </g>
+              <g class="nc-moon"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"></path></g>
+            </svg>
+          </span>
+          <span class="nc-stack"><b class="nc-day" id="nc-day">-</b><span class="nc-date" id="nc-date">-</span></span>
+          <span class="nc-sep"></span>
+          <span class="nc-time" id="nc-time">00<i>:</i>00<i>:</i>00</span>
+          <span class="nc-zone" id="nc-zone">WIB</span>
+        </div>
+        <a href="#contact" class="n-cta">GET IN TOUCH</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Dock -->
+  <nav id="dock" aria-label="Quick links">
+    <a href="#hero" class="on" data-sec="hero"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>HOME</a>
+    <a href="#philosophy" data-sec="philosophy"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a7 7 0 0114 0v1"></path></svg>ABOUT</a>
+    <a href="#shots" data-sec="shots"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M12 4v16"></path><path d="M9 12h6"></path></svg>VFX</a>
+    <a href="#work" data-sec="work"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polygon points="10,9 15,12 10,15"></polygon></svg>WORK</a>
+    <a href="#services" data-sec="services"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon></svg>SERVICES</a>
+    <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"></path><polyline points="4,7 12,13 20,7"></polyline></svg>CONTACT</a>
+  </nav>
+
+  <main id="main">
+    <!-- 01: HERO -->
+    <section id="hero" data-np="OPENING SEQUENCE">
+      <div class="h-vbg" id="h-vbg">
+        <canvas class="h-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="h-aurora"></div>
+      </div>
+      <div class="h-ov"></div>
+      <div class="h-vig"></div>
+      <div class="h-grid"></div>
+      <div class="cx tl">&times; &times; &times;</div>
+      <div class="cx tr">&times; &times; &times;</div>
+      <div class="cx bl">&times; &times; &times;</div>
+      <div class="cx br">&times; &times; &times;</div>
+      <div class="h-deco h-deco-1" id="h-deco-1">FILMMAKER<br />JAKARTA &#183; 2026</div>
+      <div class="h-deco h-deco-2">24 FPS &#183; HDR10+<br />4K UHD &#183; <span style="color:var(--lm)">LIVE</span></div>
+
+      <div class="h-inner">
+        <div class="h-pre"><div class="h-pre-line"></div><span id="h-role">Indonesia &#183; Available Worldwide</span></div>
+        <h1 class="h-h1 h-filmmaker">
+          <span class="h-l1" id="h-l1" style="white-space:nowrap;font-weight:700;font-size:calc(min(1em,5vw) - 2px)">A FILMMAKER’S EYE. AN EDITOR’S INSTINCT.</span>
+          <span class="h-l2" id="h-l2" style="font-size:calc(clamp(44px,8.5vw,122px) - 2px)">POWERED BY ZAKARIA</span>
+        </h1>
+        <p class="h-sub" id="h-sub"></p>
+        <div class="h-ctas">
+          <a href="#work" class="btn-y">VIEW SELECTED WORK</a>
+          <button type="button" class="btn-o" id="sr-open">&#9654; &nbsp;PLAY SHOWREEL</button>
+        </div>
+        <div class="h-stats" id="h-stats"></div>
+      </div>
+
+      <div class="h-hud">
+        <div class="h-hud-i"><div class="h-hud-d"></div><span id="hud-city">JAKARTA, ID</span></div>
+        <div class="h-hud-i"><div class="h-hud-d"></div>2.39:1 ANAMORPHIC</div>
+        <div class="h-hud-i"><div class="h-hud-d"></div>REC <span style="color:var(--yw);margin-left:3px">&#9679;</span></div>
+        <div class="h-hud-i"><span id="hero-tc">00:00:00:00</span></div>
+      </div>
+      <div class="h-hud-r"><span class="on">&#9679; LIVE</span><span>24 FPS</span><span>REC.709 / ACES</span></div>
+      <div class="m-scroll-hint" aria-hidden="true"><div class="m-sh-line"></div><span class="m-sh-t">SCROLL</span></div>
+    </section>
+
+    <!-- LIME TICKER -->
+    <div class="ticker"><div class="t-track" id="t-track"></div></div>
+
+    <!-- 02: ABOUT -->
+    <section id="philosophy" class="sec rise" data-np="ABOUT: THE FILMMAKER">
+      <div class="sp">
+        <div class="ab-head">
+          <div>
+            <p class="s-pre">// 02: ABOUT</p>
+            <h2 class="s-title" id="ab-title">Zakaria<br /><b>Sirin</b></h2>
+            <p class="ab-tag" id="ab-tag"></p>
+          </div>
+          <div class="ab-face" id="ab-face">
+            <div id="ab-portrait"></div>
+            <div class="ab-face-tc" id="ab-face-tc">SUBJECT: ZAKARIA &#183; FRAME 01</div>
+          </div>
+        </div>
+
+        <div class="ab-grid">
+          <div class="ab-left">
+            <p class="ab-body" id="ab-bio"></p>
+            <div class="ab-quote" id="ab-quote"></div>
+            <div class="ab-edu">
+              <div class="ab-edu-ic">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z"></path><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"></path></svg>
+              </div>
+              <div>
+                <div class="ab-edu-t" id="ab-edu-t"></div>
+                <div class="ab-edu-y" id="ab-edu-y"></div>
+              </div>
+            </div>
+            <div class="ab-rack" id="ab-rack">
+              <div class="ab-rack-hd"><span class="ab-rack-t">POST-PROD <b>// TOOLKIT</b></span><span class="ab-rack-rec">REC</span></div>
+              <div id="ab-channels"></div>
+            </div>
+          </div>
+
+          <div class="ab-right">
+            <div class="ab-tl-hd"><span class="ab-tl-t">CAREER<b>.TIMELINE</b></span><span class="ab-tl-now">NOW · <b>REMOTE VIDEO EDITOR</b></span></div>
+            <div class="career-scroll" tabindex="0" role="region" aria-label="Career timeline"><div class="ab-tl" id="ab-tl">
+              <div class="ab-ph"><div class="ab-ph-head"></div></div>
+              <div class="ab-rule" id="ab-rule"></div>
+              <div id="ab-rows"></div>
+            </div>
+            </div>
+
+            <div class="ab-exp">
+              <div class="ab-exp-n" id="ab-exp-n">10+</div>
+              <div class="ab-exp-side">
+                <div class="ab-exp-k" id="ab-exp-k">Years in Editing and Motion</div>
+                <div class="ab-exp-tc" id="ab-exp-tc">since 2016 &#183; STILL RENDERING</div>
+              </div>
+              <div class="ab-exp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: BEFORE / AFTER VFX -->
+    <section id="shots" class="sec" data-np="BEFORE / AFTER: VFX">
+      <div class="sp">
+        <div class="sh-head">
+          <div>
+            <p class="s-pre">// 03: BEFORE / AFTER</p>
+            <h2 class="s-title">BEFORE<br /><b>AFTER</b></h2>
+            <p class="sh-tag">DRAG TO REVEAL &#183; RAW CAMERA PLATE VS FINISHED GRADE &amp; VFX</p>
+          </div>
+        </div>
+        <div class="sh-grid" id="sh-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04: FEATURED PROJECTS -->
+    <section id="work" class="sec" data-np="SELECTED WORK">
+      <div class="sp">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
+          <div>
+            <p class="s-pre">// 04: SELECTED WORK</p>
+            <h2 class="s-title">FEATURED<br /><b>PROJECTS</b></h2>
+          </div>
+          <div style="text-align:right">
+            <p id="work-count" style="font-size:10px;color:var(--mt);line-height:2;letter-spacing:.12em;margin-bottom:6px"></p>
+          </div>
+        </div>
+        <div class="wf" id="wf"></div>
+        <div class="wg" id="wg"></div>
+      </div>
+    </section>
+
+    <div class="filmstrip"><div class="fs-track" id="fs1"></div></div>
+
+    <!-- 05: SHORT-FORM ADS -->
+    <section id="ai" class="sec" data-np="SHORT-FORM ADS: VERTICAL REELS">
+      <div class="sp">
+        <div class="ai-head">
+          <div>
+            <p class="s-pre">// 05: SHORT-FORM ADS</p>
+            <h2 class="s-title">SHORT-FORM<br /><b>ADS</b></h2>
+            <p class="ai-tag">HOOK / CONVERT &#183; <b>VERTICAL 9:16 CAMPAIGN REELS</b></p>
+            <p class="s-lede"><b>Vertical Commercials &amp; Social Ads:</b> crafted for TikTok, Instagram Reels, and YouTube Shorts with scroll-stopping hooks, snappy pacing, motion graphics, sound design, and color grading.</p>
+          </div>
+          <div class="ai-meta">
+            <div class="ai-chip">9:16 <b>VERTICAL CUTS</b></div>
+            <p id="ai-count" style="font-size:10px;color:var(--mt);letter-spacing:.12em"></p>
+          </div>
+        </div>
+        <div class="ai-prompt">
+          <span class="ai-caret">&#9656;</span><span class="ai-type" id="ai-type"></span><i class="ai-cursor"></i>
+        </div>
+        <div class="ai-rail" id="ai-rail"></div>
+      </div>
+    </section>
+
+    <div class="filmstrip"><div class="fs-track" id="fs2"></div></div>
+
+    <!-- 06: SERVICES -->
+    <section id="services" class="sec" data-np="CAPABILITIES & SERVICES">
+      <div class="sp">
+        <p class="s-pre">// 06: CAPABILITIES</p>
+        <h2 class="s-title">AREAS<br /><b>OF WORK</b></h2>
+        <p class="s-lede">Full-service <b>post-production &amp; visual direction:</b> from offline and online editing, motion graphics, VFX compositing, color grading, and sound design to AI video integration.</p>
+        <div class="sg">
+          <a class="sc-card" href="services/video-editing/">
+            <div class="sc-num">S.01</div>
+            <div class="sc-icon"><svg class="ic-edit" viewBox="0 0 48 48"><rect class="track" x="4" y="18" width="40" height="13" rx="1"></rect><rect class="clip clip1" x="6.5" y="20.5" width="10" height="8"></rect><rect class="clip clip2" x="19" y="20.5" width="8" height="8"></rect><rect class="clip clip3" x="29.5" y="20.5" width="12" height="8"></rect><g class="phg"><line class="ph" x1="8" y1="11" x2="8" y2="38"></line><polygon class="ph-head" points="5.5,11 10.5,11 8,15"></polygon></g></svg></div>
+            <div class="sc-name">VIDEO EDITING</div>
+            <div class="sc-desc">Brand films, commercials, documentaries, and precision-paced showreels.</div>
+          </a>
+          <a class="sc-card" href="services/motion-graphics/">
+            <div class="sc-num">S.02</div>
+            <div class="sc-icon"><svg class="ic-motion" viewBox="0 0 48 48"><circle class="orbit" cx="24" cy="24" r="19"></circle><polygon class="bolt" points="26,8 14,27 22,27 20,40 34,20 25,20"></polygon><circle class="spark" cx="38" cy="12" r="1.8"></circle><circle class="spark" cx="10" cy="36" r="1.4" style="animation-delay:1.3s"></circle></svg></div>
+            <div class="sc-name">MOTION GRAPHICS</div>
+            <div class="sc-desc">Kinetic typography, title sequences, 2D/3D infographics, and broadcast HUDs.</div>
+          </a>
+          <a class="sc-card" href="services/visual-effects/">
+            <div class="sc-num">S.03</div>
+            <div class="sc-icon"><svg class="ic-vfx" viewBox="0 0 48 48"><polygon class="layer l-top" points="24,12 38,20 24,28 10,20"></polygon><polygon class="layer l-mid" points="24,16 38,24 24,32 10,24"></polygon><polygon class="layer l-bot" points="24,20 38,28 24,36 10,28"></polygon></svg></div>
+            <div class="sc-name">VISUAL EFFECTS</div>
+            <div class="sc-desc">Clean-up, object removal, sky replacement, set extensions, and compositing.</div>
+          </a>
+          <a class="sc-card" href="services/color-grading/">
+            <div class="sc-num">S.04</div>
+            <div class="sc-icon"><svg class="ic-color" viewBox="0 0 48 48"><g class="wheel"><circle class="c1" cx="24" cy="17" r="9"></circle><circle class="c2" cx="18" cy="28" r="9"></circle><circle class="c3" cx="30" cy="28" r="9"></circle></g><circle class="center-dot" cx="24" cy="24" r="2"></circle></svg></div>
+            <div class="sc-name">COLOR GRADING</div>
+            <div class="sc-desc">Shot matching, cinematic DaVinci Resolve look development, and HDR masters.</div>
+          </a>
+          <a class="sc-card" href="services/sound-design/">
+            <div class="sc-num">S.05</div>
+            <div class="sc-icon"><svg class="ic-sound" viewBox="0 0 48 48"><rect class="b1" x="8" y="14" width="3" height="20" rx="1"></rect><rect class="b2" x="13" y="10" width="3" height="28" rx="1"></rect><rect class="b3" x="18" y="16" width="3" height="16" rx="1"></rect><rect class="b4" x="23" y="8" width="3" height="32" rx="1"></rect><rect class="b5" x="28" y="14" width="3" height="20" rx="1"></rect><rect class="b6" x="33" y="11" width="3" height="26" rx="1"></rect><rect class="b7" x="38" y="15" width="3" height="18" rx="1"></rect></svg></div>
+            <div class="sc-name">SOUND DESIGN</div>
+            <div class="sc-desc">Foley, atmospheric risers, SFX layering, and broadcast audio mastering.</div>
+          </a>
+          <a class="sc-card" href="services/creative-direction/">
+            <div class="sc-num">S.06</div>
+            <div class="sc-icon"><svg class="ic-dir" viewBox="0 0 48 48"><g class="bracket"><path d="M10 16 L10 10 L16 10"></path><path d="M32 10 L38 10 L38 16"></path><path d="M38 32 L38 38 L32 38"></path><path d="M16 38 L10 38 L10 32"></path></g><circle class="iris" cx="24" cy="24" r="8"></circle><circle class="pupil" cx="24" cy="24" r="2.5"></circle></svg></div>
+            <div class="sc-name">CREATIVE DIRECTION</div>
+            <div class="sc-desc">Visual concepts for campaigns and commercials, from treatment to final cut.</div>
+          </a>
+          <a class="sc-card" href="services/event-coverage/">
+            <div class="sc-num">S.07</div>
+            <div class="sc-icon"><svg class="ic-event" viewBox="0 0 48 48"><rect class="body" x="6" y="16" width="30" height="20" rx="2"></rect><polygon class="body" points="36,22 44,17 44,35 36,30"></polygon><circle class="lens-ring" cx="21" cy="26" r="7"></circle><circle class="lens-core" cx="21" cy="26" r="3.5"></circle><circle class="rec" cx="32" cy="20" r="1.8"></circle></svg></div>
+            <div class="sc-name">EVENT COVERAGE</div>
+            <div class="sc-desc">Conferences, festivals, and high-speed same-day edits.</div>
+          </a>
+          <a class="sc-card" href="services/ai-workflows/">
+            <div class="sc-num">S.08</div>
+            <div class="sc-icon"><svg class="ic-ai" viewBox="0 0 48 48"><line class="link" x1="12" y1="24" x2="24" y2="12"></line><line class="link" x1="12" y1="24" x2="24" y2="36"></line><line class="link" x1="24" y1="12" x2="36" y2="24"></line><line class="link" x1="24" y1="36" x2="36" y2="24"></line><line class="link" x1="12" y1="24" x2="36" y2="24"></line><circle class="node n1" cx="12" cy="24" r="3.5"></circle><circle class="node n2" cx="24" cy="12" r="3.5"></circle><circle class="node n3" cx="24" cy="36" r="3.5"></circle><circle class="node n4" cx="36" cy="24" r="3.5"></circle><circle class="node n5" cx="24" cy="24" r="2.5"></circle><circle class="signal s1" cx="13" cy="23" r="1.6"></circle><circle class="signal s2" cx="25" cy="13" r="1.6"></circle></svg></div>
+            <div class="sc-name">AI WORKFLOWS</div>
+            <div class="sc-desc">AI shot generation, upscaling, and archive restoration inside a real pipeline.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="filmstrip"><div class="fs-track" id="fs4"></div></div>
+
+    <!-- 07: PIPELINE (EDITING TIMELINE) -->
+    <section id="pipeline" class="sec" data-np="CREATIVE PIPELINE">
+      <div class="sp">
+        <div class="pipe-header">
+          <div><p class="s-pre">// 07: PROCESS</p><h2 class="s-title">EDITING<br /><b>TIMELINE</b></h2></div>
+          <div class="pipe-ind">NOW: <span id="active-stage">STANDBY</span></div>
+        </div>
+        <div class="tl-wrap" id="tl-wrap">
+          <div class="tl-ph" id="tl-ph"><div class="tl-ph-tc" id="tl-ph-tc">00:00:00</div></div>
+          <div class="tl-rule">
+            <div class="tl-tk"><span>CONCEPT</span></div><div class="tl-tk"><span>PRE-PROD</span></div>
+            <div class="tl-tk"><span>SHOOT</span></div><div class="tl-tk"><span>EDIT</span></div>
+            <div class="tl-tk"><span>MOTION</span></div><div class="tl-tk"><span>VFX</span></div>
+            <div class="tl-tk"><span>COLOR</span></div><div class="tl-tk"><span>SOUND</span></div>
+            <div class="tl-tk"><span>DELIVER</span></div>
+          </div>
+          <div class="tl-rows">
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line></svg>VIDEO</div>
+              <div class="tl-bd">
+                <div class="tl-f" id="tf-v"></div>
+                <div class="stg hi" style="left:0%;width:22%">ASSEMBLY</div>
+                <div class="stg" style="left:24%;width:20%">ROUGH CUT</div>
+                <div class="stg hi" style="left:46%;width:16%">FINE CUT</div>
+                <div class="stg" style="left:64%;width:12%">LOCK</div>
+                <div class="kf" style="left:11%"></div><div class="kf" style="left:34%"></div><div class="kf" style="left:54%"></div>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon></svg>MOTION</div>
+              <div class="tl-bd">
+                <div class="tl-f" id="tf-m"></div>
+                <div class="stg" style="left:28%;width:24%">MOTION DESIGN</div>
+                <div class="stg hi" style="left:54%;width:13%">ITERATE</div>
+                <div class="kf" style="left:40%"></div>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"></polygon></svg>VFX</div>
+              <div class="tl-bd">
+                <div class="tl-f" id="tf-x"></div>
+                <div class="stg" style="left:36%;width:21%">COMPOSITING</div>
+                <div class="stg hi" style="left:59%;width:11%">RENDER</div>
+                <div class="kf" style="left:46%"></div>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>COLOR</div>
+              <div class="tl-bd">
+                <div class="tl-f" id="tf-c" style="background:rgba(255,46,151,.18)"></div>
+                <div class="stg hi" style="left:66%;width:17%">COLOR GRADE</div>
+                <div class="kf" style="left:74%"></div>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline></svg>AUDIO</div>
+              <div class="tl-bd"><div class="tl-wv" id="tlwv"></div></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-rl"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22,2 15,22 11,13 2,9"></polygon></svg>DELIVER</div>
+              <div class="tl-bd">
+                <div class="stg hi" style="left:81%;width:18%;color:var(--lm);border-left-color:var(--lm);background:rgba(185,255,46,.12)">FINAL OUTPUT</div>
+                <div class="kf" style="left:87%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pipe-prog"><span>PROGRESS</span><div class="pipe-prog-bar"><div class="pp-fill" id="ppf"></div></div><span id="pipe-pct">0%</span></div>
+          <div class="pipe-dots" id="pipe-dots">
+            <button type="button" class="pd" aria-label="Stage 1: CONCEPT" data-l="CONCEPT" data-i="0"></button>
+            <button type="button" class="pd" aria-label="Stage 2: PRE-PROD" data-l="PRE-PROD" data-i="1"></button>
+            <button type="button" class="pd" aria-label="Stage 3: SHOOT" data-l="SHOOT" data-i="2"></button>
+            <button type="button" class="pd" aria-label="Stage 4: EDIT" data-l="EDIT" data-i="3"></button>
+            <button type="button" class="pd" aria-label="Stage 5: MOTION" data-l="MOTION" data-i="4"></button>
+            <button type="button" class="pd" aria-label="Stage 6: VFX" data-l="VFX" data-i="5"></button>
+            <button type="button" class="pd" aria-label="Stage 7: COLOR" data-l="COLOR" data-i="6"></button>
+            <button type="button" class="pd" aria-label="Stage 8: SOUND" data-l="SOUND" data-i="7"></button>
+            <button type="button" class="pd" aria-label="Stage 9: DELIVER" data-l="DELIVER" data-i="8"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: CLIENTS -->
+    <section id="clients" class="sec" data-np="TRUSTED BY: CLIENTS">
+      <div class="sp" style="padding-bottom:68px">
+        <div class="cl-head">
+          <div>
+            <p class="s-pre">// 08: TRUSTED BY</p>
+            <h2 class="s-title" style="font-size:clamp(28px,4vw,52px)">SELECTED<br /><b>CLIENTS</b></h2>
+          </div>
+        </div>
+        <div class="cb"><div class="ct" id="ct"></div></div>
+        <div class="cb cb-2"><div class="ct ct-r" id="ct2"></div></div>
+      </div>
+    </section>
+
+    <!-- 09: CONTACT -->
+    <section id="contact" class="sec" data-np="LET'S COLLABORATE">
+      <div class="cg">
+        <div id="c-head">
+          <p class="c-pre">// 09: LET'S COLLABORATE</p>
+          <h2 class="c-h2"><span class="l1">LET'S</span><span class="l2">CREATE</span><span class="l3">SOMETHING</span><span class="l4">WORTH WATCHING.</span></h2>
+          <p class="c-meta">
+            <span id="c-city">JAKARTA, INDONESIA</span>
+            <i>&#47;&#47;</i>
+            <span>FILMMAKER &amp; POST-PRODUCTION @ <b id="c-brand">ZAKARIA SIRIN</b></span>
+          </p>
+        </div>
+
+        <div id="c-left">
+          <div class="cf-hd"><span>REACH ME</span><div class="cf-hd-l"></div><span class="cs2-on" id="c-online-tz">ONLINE &#183; GMT+7</span></div>
+          <div class="cs2-list" id="c-reach-list"></div>
+        </div>
+
+        <div id="c-right">
+          <div class="cf-hd"><span>FIND ME ON</span><div class="cf-hd-l"></div><span class="cs2-on">SOCIALS</span></div>
+          <div class="cs2-list" id="c-social-list"></div>
+        </div>
+
+        <!-- Quick Project Brief Builder -->
+        <div class="cf-wrap">
+          <div class="cf-hd"><span>QUICK PROJECT BRIEF: PREPARE FOR WHATSAPP</span><div class="cf-hd-l"></div></div>
+          <form class="cf" id="brief-form" novalidate>
+            <div class="cf-r2">
+              <div class="cf-f">
+                <label for="bf-name">NAME / BRAND</label>
+                <input id="bf-name" type="text" placeholder="e.g. Your Studio / Brand" required />
+              </div>
+              <div class="cf-f">
+                <label for="bf-type">PROJECT TYPE</label>
+                <select id="bf-type">
+                  <option value="Commercial / TVC">Commercial / TVC</option>
+                  <option value="Brand Film / Documentary">Brand Film / Documentary</option>
+                  <option value="Reels / Social Campaign">Reels / Social Campaign</option>
+                  <option value="Motion Graphics & VFX">Motion Graphics &amp; VFX</option>
+                  <option value="Color Grading">Color Grading</option>
+                  <option value="AI Video Production">AI Video Production</option>
+                </select>
+              </div>
+            </div>
+            <div class="cf-f">
+              <label for="bf-msg">BRIEF SUMMARY &amp; DEADLINE</label>
+              <textarea id="bf-msg" rows="3" placeholder="Tell us about your video concept, estimated duration, and target delivery date..." required></textarea>
+            </div>
+            <button type="submit" class="cf-sub">
+              PREPARE PROJECT BRIEF
+            </button>
+            <p class="cf-status" id="bf-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="ft-bars" id="ft-bars" aria-hidden="true"></div>
+    <div class="ft-main">
+      <div class="ft-big g-loop" id="ft-big" data-txt="ZACK">ZACK</div>
+      <div class="ft-tag">EVERY FRAME ON PURPOSE &#183; CUT &#183; COLOR &#183; MOTION &#183; DELIVER</div>
+      <nav class="ft-links" aria-label="Footer sections">
+        <a href="#philosophy">ABOUT</a>
+        <a href="#shots">VFX</a>
+        <a href="#work">WORK</a>
+        <a href="#ai">SHORT-FORM ADS</a>
+        <a href="#services">SERVICES</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="ft-meta">
+        <span>&#169; 2026 <b id="ft-owner">ZAKARIA SIRIN</b> &#215; <b id="ft-studio">POST-PRODUCTION</b></span>
+        <span class="ft-dot" aria-hidden="true">&#9679;</span><span id="ft-city">JAKARTA, ID</span>
+        <span class="ft-dot" aria-hidden="true">&#9679;</span><span class="ft-tc" id="ft-tc">TC 00:00:00:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cinema Video Dialog -->
+  <dialog id="modal" aria-labelledby="m-title" closedby="any">
+    <div class="m-inner">
+      <div class="m-card">
+        <button type="button" class="m-close" id="m-close" aria-label="Close video">&#10005;</button>
+        <div class="m-frame"><div id="m-wrap"></div></div>
+        <div class="m-meta">
+          <div class="m-top-row">
+            <div class="m-category" id="m-category"></div>
+            <span class="m-tc" id="m-tc">24 FPS &#183; 00:00:00:00</span>
+          </div>
+          <h2 class="m-title" id="m-title">SHOWREEL</h2>
+          <p class="m-description" id="m-description"></p>
+          <div class="m-role" id="m-role" hidden><span class="m-lbl">ROLE:</span> <b id="m-role-val"></b></div>
+          <div class="m-software" id="m-software" hidden><span class="m-lbl">SOFTWARE USED:</span></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=v191" defer></script>
+  <script src="js/i18n.js?v=v16" defer></script>
+  <script src="js/studio.js?v=v70" defer></script>
+</body>
+</html>
