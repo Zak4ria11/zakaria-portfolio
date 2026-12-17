@@ -1,8 +1,34 @@
 const I18N = window.PORTFOLIO_I18N;
 const T = (key, ...args) => (I18N ? I18N.t(key, ...args) : null);
+const NOTIFY_EVENTS = new Set(['visit', 'open_project', 'whatsapp_click', 'contact_click']);
+const sendNotify = (event, params) => {
+  try {
+    if (location.protocol !== 'https:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+    if (!NOTIFY_EVENTS.has(event)) return;
+    const body = JSON.stringify({
+      event,
+      path: location.pathname || '/',
+      lang: document.documentElement.lang || 'en',
+      ref: document.referrer || '',
+      params: params || {},
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/notify', new Blob([body], { type: 'application/json' }));
+    } else {
+      fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+    }
+  } catch {}
+};
 const trackEvent = (name, params) => {
   try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch {}
+  sendNotify(name, params);
 };
+try {
+  if (!sessionStorage.getItem('zc_notified_visit')) {
+    sessionStorage.setItem('zc_notified_visit', '1');
+    setTimeout(() => sendNotify('visit'), 1500);
+  }
+} catch {}
 const clock = document.querySelector('time');
 const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', timeStyle: 'medium', hour12: false });
 function updateClock() {
