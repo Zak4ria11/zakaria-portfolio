@@ -1587,9 +1587,9 @@
       const key = item.vimeoHash ? `${item.vimeoId}/${item.vimeoHash}` : String(item.vimeoId);
       const cached = vimeoThumbCache.get(key);
       if (typeof cached === 'string') return `background-image:url('${esc(cached)}'), ${grad}`;
-      return `background: ${grad}`;
+      return `background-image: ${grad}`;
     }
-    return `background: ${grad}`;
+    return `background-image: ${grad}`;
   };
 
   /* Lazily hydrate card thumbnails near viewport so Hero video buffers first without network contention */
