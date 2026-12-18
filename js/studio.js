@@ -861,7 +861,7 @@
       if (initial) {
         const ldrFace = document.getElementById('l-face-img');
         if (ldrFace && ab.portraitUrl) {
-          ldrFace.src = ab.portraitUrl;
+          ldrFace.src = resPath(ab.portraitUrl);
           ldrFace.alt = name;
         }
         const pWrap = document.getElementById('ab-portrait');

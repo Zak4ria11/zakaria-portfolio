@@ -55,7 +55,7 @@ window.PORTFOLIO_DATA = {
     expTitle: 'YEARS IN EDITING AND MOTION',
     expSince: 'SINCE 2016 · STILL RENDERING',
     subjectCode: 'SUBJECT: ZAKARIA · FRAME 01',
-    portraitUrl: 'assets/Zakaria.png',
+    portraitUrl: 'assets/Zakaria.png.jpg',
     toolkit: [
       { chip: 'Pr', name: 'PREMIERE PRO', color: 'm', meterClass: 'l', speed: '1.9s', delay: '0s' },
       { chip: 'Ae', name: 'AFTER EFFECTS', color: 'm', meterClass: 'l', speed: '2.3s', delay: '.3s' },
