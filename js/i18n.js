@@ -908,6 +908,8 @@
     if (map && attr in map) el.setAttribute(attr, map[attr]);
   };
 
+  const isServicePage = !!document.querySelector('.columns article');
+
   let currentLang = (() => {
     if (document.documentElement.dataset.entryLang === 'ar') {
       try {
@@ -925,8 +927,12 @@
         localStorage.setItem(STORAGE_KEY, q);
         return q;
       }
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'ar' || saved === 'en') return saved;
+      if (isServicePage) {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'ar' || saved === 'en') return saved;
+      } else {
+        localStorage.setItem(STORAGE_KEY, 'en');
+      }
     } catch {}
     return 'en';
   })();
@@ -1419,9 +1425,15 @@
     getLang: () => currentLang,
     setLang: (lang) => applyAll(lang, true),
     toggleLang: () => {
+      const hash = location.hash || '';
       if (document.documentElement.dataset.entryLang === 'ar' && currentLang === 'ar') {
         try { localStorage.setItem(STORAGE_KEY, 'en'); } catch {}
-        location.href = '../';
+        location.href = '../' + hash;
+        return;
+      }
+      if (!isServicePage && document.documentElement.dataset.entryLang !== 'ar' && currentLang === 'en') {
+        try { localStorage.setItem(STORAGE_KEY, 'ar'); } catch {}
+        location.href = 'ar/' + hash;
         return;
       }
       applyAll(currentLang === 'ar' ? 'en' : 'ar', true);
@@ -1438,7 +1450,7 @@
   });
 
   addEventListener('pageshow', e => {
-    if (!e.persisted) return;
+    if (!e.persisted || !isServicePage) return;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       const next = (saved === 'ar' || saved === 'en') ? saved : 'en';
