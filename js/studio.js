@@ -4,35 +4,12 @@
   if (!D) return;
   const I18N = window.PORTFOLIO_I18N;
   const T = (key, ...args) => (I18N ? I18N.t(key, ...args) : key);
-  const NOTIFY_EVENTS = new Set(['visit', 'play_showreel', 'open_project', 'whatsapp_click', 'contact_click']);
-  const sendNotify = (event, params) => {
+  const trackEvent = (name, params) => {
     try {
-      if (location.protocol !== 'https:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
-      if (!NOTIFY_EVENTS.has(event)) return;
-      const body = JSON.stringify({
-        event,
-        path: location.pathname || '/',
-        lang: document.documentElement.lang || 'en',
-        ref: document.referrer || '',
-        params: params || {},
-      });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon('/api/notify', new Blob([body], { type: 'application/json' }));
-      } else {
-        fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
-      }
+      if (I18N && typeof I18N.trackEvent === 'function') I18N.trackEvent(name, params);
+      else if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
     } catch {}
   };
-  const trackEvent = (name, params) => {
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch {}
-    sendNotify(name, params);
-  };
-  try {
-    if (!sessionStorage.getItem('zc_notified_visit')) {
-      sessionStorage.setItem('zc_notified_visit', '1');
-      setTimeout(() => sendNotify('visit'), 1800);
-    }
-  } catch {}
   const onLangRefresh = [];
   addEventListener('portfolio:langchange', (e) => {
     onLangRefresh.forEach(fn => { try { fn(); } catch {} });

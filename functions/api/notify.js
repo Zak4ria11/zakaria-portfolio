@@ -1,4 +1,4 @@
-/* Cloudflare Pages Function: real-time Telegram notifications for zakariacuts.com */
+/* Cloudflare Pages Function: 3-layer source attribution & Telegram notifications for zakariacuts.com */
 
 const BOT_UA_RE = /bot|crawl|spider|headless|lighthouse|pagespeed|slurp|facebookexternalhit|meta-externalagent|whatsapp|bingpreview|twitterbot|slackbot|discordbot|telegrambot|curl|python|wget|postman|insomnia/i;
 
@@ -9,6 +9,35 @@ const ALLOWED_EVENTS = new Set([
   'whatsapp_click',
   'contact_click',
 ]);
+
+const SRC_LABELS = {
+  ig_bio: '📸 Instagram (Link di Bio IG)',
+  'ig-bio': '📸 Instagram (Link di Bio IG)',
+  bio: '📸 Instagram (Link di Bio IG)',
+  ig_story: '📸 Instagram (Link Story IG)',
+  'ig-story': '📸 Instagram (Link Story IG)',
+  story: '📸 Instagram (Link Story IG)',
+  ig_dm: '📸 Instagram (Chat / DM IG)',
+  'ig-dm': '📸 Instagram (Chat / DM IG)',
+  ig: '📸 Instagram',
+  instagram: '📸 Instagram',
+  wa: '💬 WhatsApp (Link WA)',
+  whatsapp: '💬 WhatsApp (Link WA)',
+  fb: '📘 Facebook',
+  facebook: '📘 Facebook',
+  tt: '🎵 TikTok',
+  tiktok: '🎵 TikTok',
+  yt: '▶️ YouTube',
+  youtube: '▶️ YouTube',
+  li: '💼 LinkedIn',
+  linkedin: '💼 LinkedIn',
+  x: '𝕏 X (Twitter)',
+  twitter: '𝕏 X (Twitter)',
+  cv: '📄 CV / Portofolio PDF',
+  pdf: '📄 Portofolio PDF',
+  google: '🔍 Google Search / Profil',
+  gbp: '🔍 Google Business Profile',
+};
 
 function countryFlag(code) {
   if (!code || code.length !== 2) return '🌐';
@@ -41,25 +70,104 @@ function formatWibTime() {
   }
 }
 
-function friendlyRef(ref) {
-  const r = cleanText(ref, 240);
-  if (!r) return 'Langsung (Direct / Bookmark)';
+function detectInAppBrowser(ua) {
+  if (/instagram/i.test(ua)) return 'In-App Browser Instagram';
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'In-App Browser Facebook';
+  if (/BytedanceWebview|musical_ly|TikTok/i.test(ua)) return 'In-App Browser TikTok';
+  if (/LinkedInApp/i.test(ua)) return 'In-App Browser LinkedIn';
+  if (/Snapchat/i.test(ua)) return 'In-App Browser Snapchat';
+  if (/TwitterAndroid|Twitter for iPhone/i.test(ua)) return 'In-App Browser X';
+  return '';
+}
+
+function classifyReferrer(ref) {
+  const r = cleanText(ref, 280);
+  if (!r) return null;
   try {
     const u = new URL(r);
-    const host = u.hostname.replace(/^www\./, '');
-    if (host.includes('instagram.com') || host === 'l.instagram.com') return 'Instagram';
-    if (host.includes('facebook.com') || host === 'l.facebook.com' || host === 'lm.facebook.com') return 'Facebook';
-    if (host.includes('google.')) return 'Google Search';
-    if (host.includes('bing.com')) return 'Bing Search';
-    if (host.includes('t.co') || host === 'x.com' || host.includes('twitter.com')) return 'X (Twitter)';
-    if (host.includes('linkedin.com')) return 'LinkedIn';
-    if (host.includes('youtube.com') || host === 'youtu.be') return 'YouTube';
-    if (host.includes('tiktok.com')) return 'TikTok';
-    if (host.includes('whatsapp.com') || host.includes('wa.me')) return 'WhatsApp';
-    return host;
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'zakariacuts.com' || host.endsWith('.zakariacuts.com') || host.endsWith('.zakariasirin.pages.dev') || host === 'zakariasirin.pages.dev') {
+      return null;
+    }
+    if (host === 'google.com' || host.startsWith('google.') || host.includes('.google.')) {
+      return { label: `🔍 Pencarian Google (${host})`, raw: r };
+    }
+    if (host === 'bing.com' || host === 'duckduckgo.com' || host.includes('search.yahoo.') || host.startsWith('yandex.')) {
+      return { label: `🔍 Mesin Pencari (${host})`, raw: r };
+    }
+    if (host === 'l.instagram.com' || host.endsWith('.instagram.com') || host === 'instagram.com') {
+      return { label: `📸 Klik Link Instagram (${host})`, raw: r };
+    }
+    if (host === 'l.facebook.com' || host === 'lm.facebook.com' || host === 'm.facebook.com' || host === 'facebook.com' || host === 'fb.me') {
+      return { label: `📘 Klik Link Facebook (${host})`, raw: r };
+    }
+    if (host === 't.co' || host === 'x.com' || host === 'twitter.com') {
+      return { label: `𝕏 Klik Link X / Twitter (${host})`, raw: r };
+    }
+    if (host === 'linkedin.com' || host === 'lnkd.in') {
+      return { label: `💼 Klik Link LinkedIn (${host})`, raw: r };
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+      return { label: `▶️ Klik Link YouTube (${host})`, raw: r };
+    }
+    if (host === 'tiktok.com' || host === 'vm.tiktok.com') {
+      return { label: `🎵 Klik Link TikTok (${host})`, raw: r };
+    }
+    if (host === 'wa.me' || host === 'api.whatsapp.com' || host === 'web.whatsapp.com' || host === 'whatsapp.com') {
+      return { label: `💬 Klik Link WhatsApp (${host})`, raw: r };
+    }
+    return { label: `🔗 Klik Link Website (${host})`, raw: r };
   } catch {
-    return r;
+    return { label: `🔗 Referer (${r})`, raw: r };
   }
+}
+
+function classifySource(payload, ua) {
+  const attr = payload.attr && typeof payload.attr === 'object' ? payload.attr : {};
+  const srcRaw = cleanText(attr.src || '', 60);
+  const utmSource = cleanText(attr.utmSource || '', 60);
+  const utmMedium = cleanText(attr.utmMedium || '', 60);
+  const utmCampaign = cleanText(attr.utmCampaign || '', 60);
+  const refInfo = classifyReferrer(payload.ref);
+  const inApp = detectInAppBrowser(ua);
+
+  const parts = [];
+  if (srcRaw) {
+    const key = srcRaw.toLowerCase();
+    parts.push(SRC_LABELS[key] || `🏷️ Tag Sumber: ${srcRaw}`);
+  } else if (utmSource) {
+    const key = utmSource.toLowerCase();
+    const base = SRC_LABELS[key] || `🏷️ ${utmSource}`;
+    parts.push(utmMedium ? `${base} (${utmMedium})` : base);
+  }
+
+  if (refInfo) {
+    const alreadyCovers = parts.some(p =>
+      (p.includes('Instagram') && refInfo.label.includes('Instagram')) ||
+      (p.includes('Google') && refInfo.label.includes('Google')) ||
+      (p.includes('WhatsApp') && refInfo.label.includes('WhatsApp')) ||
+      (p.includes('Facebook') && refInfo.label.includes('Facebook'))
+    );
+    if (!alreadyCovers || !parts.length) parts.push(refInfo.label);
+  }
+
+  if (inApp) {
+    if (!parts.length) {
+      parts.push(`📲 ${inApp} (Kemungkinan Bio / Story / DM)`);
+    } else if (!parts.join(' ').toLowerCase().includes(inApp.split(' ').pop().toLowerCase())) {
+      parts.push(inApp);
+    } else {
+      parts.push(inApp);
+    }
+  }
+
+  const summary = parts.length
+    ? parts.join(' · ')
+    : '🌐 Langsung / WA Polos (Direct · Tanpa Referer)';
+
+  const rawRef = refInfo ? refInfo.raw : '';
+  const utmText = [utmSource, utmMedium, utmCampaign].filter(Boolean).join(' / ');
+  return { summary, rawRef, utmText };
 }
 
 function deviceLabel(ua) {
@@ -78,9 +186,9 @@ function buildMessage(payload, request) {
   const event = payload.event;
   const path = cleanText(payload.path || '/', 120);
   const lang = cleanText(payload.lang || 'en', 12).toUpperCase();
-  const ref = friendlyRef(payload.ref);
   const device = deviceLabel(ua);
   const params = payload.params && typeof payload.params === 'object' ? payload.params : {};
+  const source = classifySource(payload, ua);
 
   let header = '👀 <b>Kunjungan Baru — zakariacuts.com</b>';
   const extra = [];
@@ -100,16 +208,21 @@ function buildMessage(payload, request) {
     if (params.method) extra.push(`• <b>Kanal:</b> ${escapeHtml(cleanText(params.method, 40))}`);
   }
 
-  return [
+  const lines = [
     header,
     '',
     ...extra,
+    `• <b>Masuk dari:</b> ${escapeHtml(source.summary)}`,
+    `• <b>Referer:</b> ${source.rawRef ? `<code>${escapeHtml(source.rawRef)}</code>` : '<i>Kosong (Direct / Privasi WA)</i>'}`,
+  ];
+  if (source.utmText) lines.push(`• <b>UTM:</b> <code>${escapeHtml(source.utmText)}</code>`);
+  lines.push(
     `• <b>Halaman:</b> <code>${escapeHtml(path)}</code> (${escapeHtml(lang)})`,
-    `• <b>Asal:</b> ${escapeHtml(ref)}`,
     `• <b>Lokasi:</b> ${escapeHtml(loc)}`,
     `• <b>Perangkat:</b> ${escapeHtml(device)}`,
     `• <b>Waktu:</b> ${escapeHtml(formatWibTime())}`,
-  ].join('\n');
+  );
+  return lines.join('\n');
 }
 
 export async function onRequestPost({ request, env }) {
