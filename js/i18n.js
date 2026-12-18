@@ -584,7 +584,7 @@
   };
 
   const UI_AR = {
-    metaTitleIndex: 'زكريا سيرين (Zakaria Cuts) — مونتير فيديو وموشن جرافيك وVFX وفيديو AI في السعودية',
+    metaTitleIndex: 'زكريا سيرين — مونتير فيديو وموشن جرافيك وVFX وفيديو AI في السعودية',
     metaDescIndex: 'معرض أعمال ما بعد الإنتاج السينمائي: Video Editing، Motion Graphics، VFX، Color Grading، وAI Video.',
     skip: 'تخطي إلى المحتوى',
     npPrefix: 'يُعرض الآن:',
