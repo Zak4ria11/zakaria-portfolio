@@ -617,9 +617,14 @@
     }
 
     let p = 0;
+    const hideLoader = () => {
+      if (!ldr) return;
+      ldr.classList.add('out');
+      setTimeout(() => { ldr.style.display = 'none'; }, 700);
+    };
     const hasHashTarget = Boolean(location.hash && location.hash.length > 1 && document.querySelector(location.hash));
     if (hasHashTarget) {
-      ldr?.classList.add('out');
+      hideLoader();
     } else {
       const stages = T('preloaderStages');
       const tick = setInterval(() => {
@@ -638,7 +643,7 @@
         }
         if (p >= 100) {
           clearInterval(tick);
-          setTimeout(() => ldr?.classList.add('out'), 220);
+          setTimeout(hideLoader, 220);
         }
       }, 40);
     }
