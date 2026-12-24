@@ -266,7 +266,7 @@ header > nav, body > nav {
 
 /* Hero */
 #hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: 56px; }
-.exp-mobile #hero { align-items: flex-end; padding: 72px 0 96px; }
+.exp-mobile #hero { align-items: flex-start; padding: clamp(110px, 20vh, 180px) 0 96px; }
 .h-vbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #060509; }
 .h-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .78; }
 .h-vbg iframe, .h-vbg video, .h-vbg .h-bg-img {
@@ -1379,7 +1379,8 @@ footer { position: relative; background: var(--ch); border-top: 1px solid var(--
 }
 
 @media (max-width: 560px) {
-  .exp-mobile #hero { padding: 72px 0 108px; }
+  #hero,
+  .exp-mobile #hero { align-items: flex-start; padding: clamp(110px, 20vh, 180px) 0 108px; }
   .h-pre { font-size: 10.5px; letter-spacing: .16em; margin-bottom: 14px; }
   .h-filmmaker .h-l1 { white-space: normal !important; font-size: clamp(16px, 4.6vw, 22px) !important; line-height: 1.15; }
   .h-filmmaker .h-l2 { font-size: clamp(36px, 11vw, 56px) !important; }
