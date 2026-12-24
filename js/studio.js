@@ -1120,8 +1120,8 @@
       shotsWarmed = true;
       shotWarmQueue.forEach((fn, idx) => setTimeout(fn, idx * 350));
     };
-    addEventListener('portfolio:heroready', warmShots, { once: true });
-    setTimeout(warmShots, 1400);
+    addEventListener('scroll', warmShots, { once: true, passive: true });
+    addEventListener('touchstart', warmShots, { once: true, passive: true });
 
     const shotObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -1134,7 +1134,7 @@
           if (fig.__onShotLeave) fig.__onShotLeave();
         }
       }
-    }, { rootMargin: '300px 0px' });
+    }, { rootMargin: '500px 0px' });
 
     D.shots.forEach((shot, shotIdx) => {
       const curShot = () => D.shots?.[shotIdx] || shot;
@@ -1501,7 +1501,7 @@
     } else if (item.vimeoId) {
       const f = document.createElement('iframe');
       const hParam = item.vimeoHash ? `h=${encodeURIComponent(item.vimeoHash)}&` : '';
-      f.src = `https://player.vimeo.com/video/${encodeURIComponent(item.vimeoId)}?${hParam}autoplay=1&title=0&byline=0`;
+      f.src = `https://player.vimeo.com/video/${encodeURIComponent(item.vimeoId)}?${hParam}autoplay=1&title=0&byline=0&dnt=1`;
       f.allow = 'autoplay; fullscreen; picture-in-picture';
       f.allowFullscreen = true;
       mWrap.appendChild(f);

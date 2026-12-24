@@ -937,7 +937,7 @@ header > nav, body > nav {
 .stg {
   position: absolute; top: 3px; bottom: 3px; border-left: 2px solid rgba(255, 46, 151, .45);
   background: var(--gr); display: flex; align-items: center; padding: 0 7px; font-size: 9.5px;
-  color: var(--sv); letter-spacing: .06em; white-space: nowrap; opacity: .4; transition: opacity .35s, border-color .35s;
+  color: var(--sv); letter-spacing: .06em; white-space: nowrap; opacity: .88; transition: opacity .35s, border-color .35s;
 }
 .stg.hi { border-left-color: var(--yw); background: rgba(255, 46, 151, .12); color: var(--yw); }
 .stg.visible { opacity: 1; }
