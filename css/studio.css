@@ -368,7 +368,7 @@ header > nav, body > nav {
   font-size: 14.5px; color: var(--sv); letter-spacing: .07em; line-height: 1.9;
   margin-top: 22px; max-width: 480px;
 }
-#h-sub { width: fit-content; max-width: 100%; background: var(--yw); color: #060509; padding: 3px 8px; }
+#h-sub { width: fit-content; max-width: 100%; min-height: 28px; background: var(--yw); color: #060509; padding: 3px 8px; }
 .h-sub strong, #h-sub strong { color: #060509; font-weight: 700; }
 .h-ctas { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
 .btn-y {
@@ -939,7 +939,7 @@ header > nav, body > nav {
   background: var(--gr); display: flex; align-items: center; padding: 0 7px; font-size: 9.5px;
   color: var(--sv); letter-spacing: .06em; white-space: nowrap; opacity: .88; transition: opacity .35s, border-color .35s;
 }
-.stg.hi { border-left-color: var(--yw); background: rgba(255, 46, 151, .12); color: var(--yw); }
+.stg.hi { border-left-color: var(--yw); background: rgba(255, 46, 151, .16); color: #ff99cc; }
 .stg.visible { opacity: 1; }
 .exp-mobile .stg { font-size: 7px; padding: 0 4px; }
 .tl-f { position: absolute; top: 0; bottom: 0; left: 0; width: 0%; background: rgba(255, 46, 151, .08); border-right: 1.5px solid var(--yw); transition: width .2s linear; }

@@ -668,8 +668,8 @@
         c: i % 3 === 0 ? 'rgba(255,46,151,0.16)' : i % 3 === 1 ? 'rgba(47,240,255,0.12)' : 'rgba(185,255,46,0.09)',
       }));
       const resize = () => {
-        w = cv.width = cv.offsetWidth || innerWidth;
-        h = cv.height = cv.offsetHeight || innerHeight;
+        w = cv.width = innerWidth;
+        h = cv.height = innerHeight;
       };
       resize();
       addEventListener('resize', resize, { passive: true });

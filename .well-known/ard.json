@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "name": "Zakaria Sirin Portfolio",
+  "description": "Commercial video editing, motion graphics, VFX, color grading, sound design, and AI video portfolio by Zakaria Sirin.",
+  "url": "https://zakariacuts.com/",
+  "publisher": {
+    "name": "Zakaria Sirin",
+    "url": "https://zakariacuts.com/",
+    "email": "zakariaafiif@gmail.com"
+  },
+  "documentation": "https://zakariacuts.com/llms.txt",
+  "resources": [
+    {
+      "name": "English Portfolio",
+      "url": "https://zakariacuts.com/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Arabic Portfolio",
+      "url": "https://zakariacuts.com/ar/",
+      "type": "text/html",
+      "language": "ar"
+    },
+    {
+      "name": "LLMs Summary",
+      "url": "https://zakariacuts.com/llms.txt",
+      "type": "text/markdown",
+      "language": "en"
+    },
+    {
+      "name": "Video Editing",
+      "url": "https://zakariacuts.com/services/video-editing/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Motion Graphics",
+      "url": "https://zakariacuts.com/services/motion-graphics/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Visual Effects (VFX)",
+      "url": "https://zakariacuts.com/services/visual-effects/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Color Grading",
+      "url": "https://zakariacuts.com/services/color-grading/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Sound Design",
+      "url": "https://zakariacuts.com/services/sound-design/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "AI Video Workflows",
+      "url": "https://zakariacuts.com/services/ai-workflows/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Event Coverage",
+      "url": "https://zakariacuts.com/services/event-coverage/",
+      "type": "text/html",
+      "language": "en"
+    },
+    {
+      "name": "Creative Direction",
+      "url": "https://zakariacuts.com/services/creative-direction/",
+      "type": "text/html",
+      "language": "en"
+    }
+  ]
+}
