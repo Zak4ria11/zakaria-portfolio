@@ -1,80 +1,45 @@
 {
-  "version": "1.0",
-  "name": "Zakaria Sirin Portfolio",
-  "description": "Commercial video editing, motion graphics, VFX, color grading, sound design, and AI video portfolio by Zakaria Sirin.",
-  "url": "https://zakariacuts.com/",
-  "publisher": {
-    "name": "Zakaria Sirin",
-    "url": "https://zakariacuts.com/",
-    "email": "zakariaafiif@gmail.com"
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Zakaria Sirin",
+    "documentationUrl": "https://zakariacuts.com/llms.txt"
   },
-  "documentation": "https://zakariacuts.com/llms.txt",
-  "resources": [
+  "entries": [
     {
-      "name": "English Portfolio",
-      "url": "https://zakariacuts.com/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Arabic Portfolio",
-      "url": "https://zakariacuts.com/ar/",
-      "type": "text/html",
-      "language": "ar"
-    },
-    {
-      "name": "LLMs Summary",
-      "url": "https://zakariacuts.com/llms.txt",
+      "identifier": "urn:air:zakariacuts.com:docs:llms",
+      "displayName": "Zakaria Sirin Portfolio Summary (llms.txt)",
       "type": "text/markdown",
-      "language": "en"
+      "url": "https://zakariacuts.com/llms.txt",
+      "description": "Concise Markdown summary of Zakaria Sirin's video editing, motion graphics, VFX, color grading, sound design, and AI video services, experience, and contact links.",
+      "representativeQueries": [
+        "who is Zakaria Sirin video editor",
+        "Zakaria Sirin portfolio and services",
+        "how to contact Zakaria Sirin for remote video editing"
+      ]
     },
     {
-      "name": "Video Editing",
-      "url": "https://zakariacuts.com/services/video-editing/",
+      "identifier": "urn:air:zakariacuts.com:page:home-en",
+      "displayName": "Zakaria Sirin Portfolio (English)",
       "type": "text/html",
-      "language": "en"
+      "url": "https://zakariacuts.com/",
+      "description": "English portfolio showcasing commercial video editing, motion graphics, VFX before/after breakdowns, short-form ads, and client work.",
+      "representativeQueries": [
+        "freelance commercial video editor and VFX artist",
+        "short-form video ads editor Saudi Arabia and UAE",
+        "AI video and motion graphics portfolio"
+      ]
     },
     {
-      "name": "Motion Graphics",
-      "url": "https://zakariacuts.com/services/motion-graphics/",
+      "identifier": "urn:air:zakariacuts.com:page:home-ar",
+      "displayName": "Zakaria Sirin Portfolio (Arabic RTL)",
       "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Visual Effects (VFX)",
-      "url": "https://zakariacuts.com/services/visual-effects/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Color Grading",
-      "url": "https://zakariacuts.com/services/color-grading/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Sound Design",
-      "url": "https://zakariacuts.com/services/sound-design/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "AI Video Workflows",
-      "url": "https://zakariacuts.com/services/ai-workflows/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Event Coverage",
-      "url": "https://zakariacuts.com/services/event-coverage/",
-      "type": "text/html",
-      "language": "en"
-    },
-    {
-      "name": "Creative Direction",
-      "url": "https://zakariacuts.com/services/creative-direction/",
-      "type": "text/html",
-      "language": "en"
+      "url": "https://zakariacuts.com/ar/",
+      "description": "Arabic RTL portfolio for Zakaria Sirin (زكريا سيرين — مونتير فيديو وموشن جرافيك وVFX).",
+      "representativeQueries": [
+        "مونتير فيديو وموشن جرافيك السعودية",
+        "زكريا سيرين مونتير فيديو وذكاء اصطناعي",
+        "مونتاج إعلانات قصيرة وريلز سيارات"
+      ]
     }
   ]
 }
