@@ -783,8 +783,9 @@
           f.addEventListener('load', showHero);
         }
         let heroVisible = true;
+        let heroAllowed = !IS_MOBILE;
         syncHeroEmbed = () => {
-          if (cinemaOpen) {
+          if (!heroAllowed || cinemaOpen) {
             if (f.isConnected) f.remove();
             return;
           }
@@ -795,7 +796,18 @@
           heroVisible = entry.isIntersecting;
           if (!document.body.classList.contains('is-sliding')) syncHeroEmbed();
         }).observe(bgWrap);
-        syncHeroEmbed();
+        if (heroAllowed) {
+          syncHeroEmbed();
+        } else {
+          const activateHero = () => {
+            if (heroAllowed) return;
+            heroAllowed = true;
+            syncHeroEmbed();
+          };
+          addEventListener('touchstart', activateHero, { once: true, passive: true });
+          addEventListener('scroll', activateHero, { once: true, passive: true });
+          addEventListener('pointerdown', activateHero, { once: true, passive: true });
+        }
       }
     }
   })();
