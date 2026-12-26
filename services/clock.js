@@ -184,9 +184,10 @@ addEventListener('portfolio:langchange', updateClock);
     const backLink = document.createElement('a');
     backLink.id = 'svc-back';
     backLink.className = 'svc-back';
-    backLink.href = sameOriginRef ? document.referrer : '../../index.html#services';
 
     const syncBackLabel = () => {
+      const home = document.documentElement.lang === 'ar' ? '/ar/' : '/';
+      backLink.href = fromPrevService ? document.referrer : home + '#services';
       const label = fromPrevService
         ? (T('backPrev') || 'BACK TO PREVIOUS SERVICE')
         : (T('backServices') || 'BACK TO SERVICES');
@@ -196,7 +197,7 @@ addEventListener('portfolio:langchange', updateClock);
     addEventListener('portfolio:langchange', syncBackLabel);
 
     backLink.addEventListener('click', (e) => {
-      if (sameOriginRef && history.length > 1) {
+      if (fromPrevService && history.length > 1) {
         e.preventDefault();
         history.back();
       }
@@ -213,29 +214,17 @@ addEventListener('portfolio:langchange', updateClock);
   })();
 
   /* Service selected work hydration and modal */
-  const SERVICE_WORK_MAP = {
-    'video-editing':      ['1255240132', '1255818066', '1255817507'],
-    'motion-graphics':    ['1255797558', '1255797612', '1255896590'],
-    'visual-effects':     ['1255785157', '1255818066', '1255817507'],
-    'color-grading':      ['1255240132', '1255817789', '1255785157'],
-    'sound-design':       ['1255827378', '1255829599', '1255818066'],
-    'creative-direction': ['1255240132', '1255849464', '1255796516'],
-    'event-coverage':     ['1255771743', '1255766263', '1255796516'],
-    'ai-workflows':       ['1255849464', '1255785157', '0OCZsTs9DvQ'],
-  };
-
   const gallery = document.querySelector('.gallery');
   const D = window.PORTFOLIO_DATA;
   if (gallery && D && Array.isArray(D.projects)) {
-    const slug = gallery.dataset.service
-      || (location.pathname.match(/\/services\/([^/]+)\//i) || [])[1]
-      || '';
-    const ids = SERVICE_WORK_MAP[slug] || [];
+    // The static links define the project order even when JavaScript is unavailable.
+    const links = [...gallery.querySelectorAll('a[data-project-id]')];
+    const ids = links.map(link => link.dataset.projectId);
     const getItems = () => ids
       .map(id => (D.projects || []).find(p => p.vimeoId === id || p.youtubeId === id))
       .filter(Boolean);
 
-    if (getItems().length) {
+    if (ids.length && getItems().length === ids.length) {
       const isAR = s => /[\u0600-\u06FF]/.test(String(s || ''));
       const esc = s => String(s ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -333,10 +322,11 @@ addEventListener('portfolio:langchange', updateClock);
       const renderGallery = () => {
         const items = getItems();
         gallery.innerHTML = '';
-        items.forEach(item => {
+        items.forEach((item, index) => {
           const cat = D.categories?.[item.cat] || item.cat || (T('defaultProject') || 'PROJECT');
-          const btn = document.createElement('button');
-          btn.type = 'button';
+          // Keep public links crawlable. Unlisted videos use the original modal only.
+          const btn = item.vimeoHash ? document.createElement('button') : links[index].cloneNode(false);
+          if (item.vimeoHash) btn.type = 'button';
           btn.className = 'still';
           btn.setAttribute('aria-label', T('playAria', item.title) || `Play ${item.title}`);
           const fallbackSrc = item.youtubeId
@@ -346,7 +336,9 @@ addEventListener('portfolio:langchange', updateClock);
             <img src="${esc(fallbackSrc)}" alt="${esc(item.title)}" width="1280" height="720" loading="lazy" />
             <div class="still-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></i></div>
             <span class="${isAR(item.title) ? 'ar' : ''}"><small>${esc(cat)} · ${esc(item.duration || '01:00')}</small>${esc(item.title)}</span>`;
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (event) => {
+            if (btn.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+            event.preventDefault();
             trackEvent('open_project', {
               project_title: item.title || '',
               category: item.cat || '',

@@ -1108,7 +1108,7 @@
     const crumb = document.querySelector('.crumb');
     if (crumb) {
       if (lang === 'ar') {
-        saveHtml(crumb, `<a href="../../index.html">${UI_AR.svcPage.home}</a> / <a href="../../index.html#services">${UI_AR.svcPage.services}</a> / ${pageAr.title}`);
+        saveHtml(crumb, `<a href="/ar/">${UI_AR.svcPage.home}</a> / <a href="/ar/#services">${UI_AR.svcPage.services}</a> / ${pageAr.title}`);
       } else {
         restoreHtml(crumb);
       }
@@ -1220,6 +1220,10 @@
       });
     }
 
+    // Home, work and contact links should stay in the selected language.
+    document.querySelectorAll('a[href="/"], a[href^="/#"], a[href="/ar/"], a[href^="/ar/#"]').forEach(a => {
+      a.setAttribute('href', (lang === 'ar' ? '/ar/' : '/') + a.hash);
+    });
     const ftContact = document.querySelector('footer > a:last-child');
     if (lang === 'ar') saveText(ftContact, UI_AR.svcPage.contact);
     else restoreText(ftContact);
