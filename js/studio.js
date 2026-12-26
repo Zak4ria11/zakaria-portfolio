@@ -28,6 +28,18 @@
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   const isMotionOff = () => document.body.classList.contains('anim-off');
+  // Off-screen CSS animations should not consume the rendering budget for the hero.
+  // Keep every animation and resume it before its section enters the viewport.
+  if ('IntersectionObserver' in window) {
+    const motionSections = [...document.querySelectorAll('main > section:not(#hero), footer')];
+    const motionObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('perf-offscreen', !entry.isIntersecting);
+    }, { rootMargin: '120px 0px' });
+    for (const section of motionSections) {
+      section.classList.add('perf-offscreen');
+      motionObserver.observe(section);
+    }
+  }
   (() => {
     const motBtn = document.getElementById('motion-toggle');
     const motLbl = document.getElementById('motion-state');
@@ -587,16 +599,30 @@
     updateClock();
   });
 
-  let tcFrames = 0;
+  const tcStart = performance.now();
+  const tcNodes = [document.getElementById('hero-tc'), document.getElementById('ft-tc')];
+  const visibleTc = new Set(tcNodes.filter(Boolean));
+  if ('IntersectionObserver' in window) {
+    const tcObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleTc.add(entry.target);
+        else visibleTc.delete(entry.target);
+      }
+    });
+    tcNodes.filter(Boolean).forEach(el => tcObserver.observe(el));
+  }
+  let lastTcFrame = -1;
   setInterval(() => {
-    tcFrames++;
+    if (document.hidden || !visibleTc.size || isMotionOff()) return;
+    const tcFrames = Math.floor((performance.now() - tcStart) * 24 / 1000);
+    if (tcFrames === lastTcFrame) return;
+    lastTcFrame = tcFrames;
     const f = tcFrames % 24;
     const sec = Math.floor(tcFrames / 24) % 60;
     const min = Math.floor(tcFrames / 1440) % 60;
     const hr = Math.floor(tcFrames / 86400) % 24;
     const tc = `${pad(hr)}:${pad(min)}:${pad(sec)}:${pad(f)}`;
-    setText('hero-tc', tc);
-    setText('ft-tc', 'TC ' + tc);
+    for (const el of visibleTc) el.textContent = el === tcNodes[1] ? 'TC ' + tc : tc;
   }, 1000 / 24);
 
   /* Preloader */
@@ -667,68 +693,41 @@
         vy: (Math.random() - 0.5) * 0.0005,
         c: i % 3 === 0 ? 'rgba(255,46,151,0.16)' : i % 3 === 1 ? 'rgba(47,240,255,0.12)' : 'rgba(185,255,46,0.09)',
       }));
-      // The soft gradient fallback needs no full-resolution drawing buffer.
-      // Preserve the CSS dimensions and original drift speed while limiting
-      // the expensive raster work to roughly 30 fps.
-      const resize = () => {
+      // Rasterize the soft glow once, then animate the existing canvas layer
+      // with its compositor transform rather than recreating 14 gradients
+      // and repainting the whole viewport every animation frame.
+      const paintFallback = () => {
+        if (backgroundReady) return;
         w = cv.width = Math.max(1, Math.round(innerWidth * 0.5));
         h = cv.height = Math.max(1, Math.round(innerHeight * 0.5));
-      };
-      resize();
-
-      let t = 0, frame = 0, lastPaint = 0, canvasVisible = true;
-      const scheduleDraw = () => {
-        if (!frame && !backgroundReady && canvasVisible && !document.hidden && !isMotionOff())
-          frame = requestAnimationFrame(draw);
-      };
-      const draw = (now = performance.now()) => {
-        frame = 0;
-        if (backgroundReady || !canvasVisible || document.hidden) return;
-        if (lastPaint && now - lastPaint < 30) {
-          scheduleDraw();
-          return;
-        }
-        const dt = lastPaint ? Math.min(0.05, (now - lastPaint) / 1000) : 0.016;
-        lastPaint = now;
-        t += dt;
         ctx.fillStyle = '#060509';
         ctx.fillRect(0, 0, w, h);
-
-        orbs.forEach(o => {
-          o.x = (o.x + o.vx * dt / 0.016 + 1) % 1;
-          o.y = (o.y + o.vy * dt / 0.016 + 1) % 1;
+        for (const o of orbs) {
           const gx = o.x * w, gy = o.y * h, rad = o.r * Math.max(w, h);
           const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
           g.addColorStop(0, o.c);
           g.addColorStop(1, 'transparent');
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
-        });
-
-        // Subtle anamorphic streak
-        const streakY = h * (0.45 + Math.sin(t * 0.4) * 0.08);
-        const sg = ctx.createLinearGradient(0, streakY, w, streakY);
+        }
+        const sg = ctx.createLinearGradient(0, h * 0.45, w, h * 0.45);
         sg.addColorStop(0, 'transparent');
         sg.addColorStop(0.5, 'rgba(47, 240, 255, 0.14)');
         sg.addColorStop(1, 'transparent');
         ctx.fillStyle = sg;
-        ctx.fillRect(0, streakY - 1, w, 2);
-
-        scheduleDraw();
+        ctx.fillRect(0, h * 0.45 - 1, w, 2);
       };
-      draw();
-      new IntersectionObserver(([entry]) => {
-        canvasVisible = entry.isIntersecting;
-        if (canvasVisible) scheduleDraw();
-      }).observe(cv);
-      document.addEventListener('visibilitychange', scheduleDraw);
+      paintFallback();
+      let resizePending = 0;
       addEventListener('resize', () => {
-        if (backgroundReady) return;
-        resize();
-        lastPaint = 0;
-        if (!frame && canvasVisible && !document.hidden) draw();
+        clearTimeout(resizePending);
+        resizePending = setTimeout(paintFallback, 120);
       }, { passive: true });
-      document.getElementById('motion-toggle')?.addEventListener('click', scheduleDraw);
+      let canvasVisible = true;
+      const syncCanvasMotion = () => cv.classList.toggle('perf-idle', !canvasVisible || document.hidden || backgroundReady);
+      new IntersectionObserver(([entry]) => { canvasVisible = entry.isIntersecting; syncCanvasMotion(); }).observe(cv);
+      document.addEventListener('visibilitychange', syncCanvasMotion);
+      addEventListener('portfolio:heroready', () => cv.classList.add('perf-idle'));
     }
 
     // Optional real background GIF / MP4 / Showreel embed
@@ -1928,6 +1927,10 @@
     if (typeEl && D.aiPrompts?.length) {
       let pi = 0, ci = 0, del = false;
       const step = () => {
+        if (document.hidden || typeEl.closest('#ai')?.classList.contains('perf-offscreen')) {
+          setTimeout(step, 400);
+          return;
+        }
         const prompts = D.aiPrompts || [];
         if (!prompts.length) return;
         const str = prompts[pi % prompts.length];
@@ -2032,7 +2035,7 @@
       new IntersectionObserver(([e]) => { pipeVisible = e.isIntersecting; }).observe(pipeSec);
     }
     setInterval(() => {
-      if (pipeVisible && !paused && !isMotionOff()) {
+      if (pipeVisible && !paused && !isMotionOff() && !document.hidden) {
         progress = (progress + 0.0045) % 1;
         renderPipe(progress);
       }
