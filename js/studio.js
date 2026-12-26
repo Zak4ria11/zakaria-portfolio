@@ -667,23 +667,36 @@
         vy: (Math.random() - 0.5) * 0.0005,
         c: i % 3 === 0 ? 'rgba(255,46,151,0.16)' : i % 3 === 1 ? 'rgba(47,240,255,0.12)' : 'rgba(185,255,46,0.09)',
       }));
+      // The soft gradient fallback needs no full-resolution drawing buffer.
+      // Preserve the CSS dimensions and original drift speed while limiting
+      // the expensive raster work to roughly 30 fps.
       const resize = () => {
-        w = cv.width = innerWidth;
-        h = cv.height = innerHeight;
+        w = cv.width = Math.max(1, Math.round(innerWidth * 0.5));
+        h = cv.height = Math.max(1, Math.round(innerHeight * 0.5));
       };
       resize();
-      addEventListener('resize', resize, { passive: true });
 
-      let t = 0;
-      const draw = () => {
-        if (backgroundReady) return;
-        t += 0.016;
+      let t = 0, frame = 0, lastPaint = 0, canvasVisible = true;
+      const scheduleDraw = () => {
+        if (!frame && !backgroundReady && canvasVisible && !document.hidden && !isMotionOff())
+          frame = requestAnimationFrame(draw);
+      };
+      const draw = (now = performance.now()) => {
+        frame = 0;
+        if (backgroundReady || !canvasVisible || document.hidden) return;
+        if (lastPaint && now - lastPaint < 30) {
+          scheduleDraw();
+          return;
+        }
+        const dt = lastPaint ? Math.min(0.05, (now - lastPaint) / 1000) : 0.016;
+        lastPaint = now;
+        t += dt;
         ctx.fillStyle = '#060509';
         ctx.fillRect(0, 0, w, h);
 
         orbs.forEach(o => {
-          o.x = (o.x + o.vx + 1) % 1;
-          o.y = (o.y + o.vy + 1) % 1;
+          o.x = (o.x + o.vx * dt / 0.016 + 1) % 1;
+          o.y = (o.y + o.vy * dt / 0.016 + 1) % 1;
           const gx = o.x * w, gy = o.y * h, rad = o.r * Math.max(w, h);
           const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
           g.addColorStop(0, o.c);
@@ -701,12 +714,21 @@
         ctx.fillStyle = sg;
         ctx.fillRect(0, streakY - 1, w, 2);
 
-        if (!isMotionOff()) requestAnimationFrame(draw);
+        scheduleDraw();
       };
       draw();
-      document.getElementById('motion-toggle')?.addEventListener('click', () => {
-        if (!isMotionOff() && !backgroundReady) requestAnimationFrame(draw);
-      });
+      new IntersectionObserver(([entry]) => {
+        canvasVisible = entry.isIntersecting;
+        if (canvasVisible) scheduleDraw();
+      }).observe(cv);
+      document.addEventListener('visibilitychange', scheduleDraw);
+      addEventListener('resize', () => {
+        if (backgroundReady) return;
+        resize();
+        lastPaint = 0;
+        if (!frame && canvasVisible && !document.hidden) draw();
+      }, { passive: true });
+      document.getElementById('motion-toggle')?.addEventListener('click', scheduleDraw);
     }
 
     // Optional real background GIF / MP4 / Showreel embed
@@ -1731,7 +1753,8 @@
         .slice()
         .sort((a, b) => (cat === 'all' ? 0 : (a.catOrder ?? 999) - (b.catOrder ?? 999)));
       if (cEl) cEl.textContent = T('workCount', filtered.length, isArch);
-      gEl.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+      const covers = [];
 
       let horizIdx = 0;
       let vertWrap = null;
@@ -1779,15 +1802,17 @@
           if (!vertWrap) {
             vertWrap = document.createElement('div');
             vertWrap.className = 'wg-vert';
-            gEl.appendChild(vertWrap);
+            fragment.appendChild(vertWrap);
           }
           vertWrap.appendChild(card);
         } else {
-          if (vertWrap) gEl.insertBefore(card, vertWrap);
-          else gEl.appendChild(card);
+          if (vertWrap) fragment.insertBefore(card, vertWrap);
+          else fragment.appendChild(card);
         }
-        watchCover(card, p);
+        covers.push([card, p]);
       });
+      gEl.replaceChildren(fragment);
+      covers.forEach(([card, item]) => watchCover(card, item));
     };
 
     const renderFilters = () => {
@@ -1845,7 +1870,8 @@
     const renderAiReels = () => {
       if (!D.aiReels || !railEl) return;
       if (countEl) countEl.textContent = T('aiCount', D.aiReels.length);
-      railEl.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+      const covers = [];
       D.aiReels.forEach((r, i) => {
         const path = projectPath(r);
         const card = document.createElement(path ? 'a' : 'button');
@@ -1890,9 +1916,11 @@
           openModal({ ...r, cat: r.cat || 'SHORT-FORM ADS' }, true);
         });
         addH(card, true);
-        railEl.appendChild(card);
-        if (hasMedia) watchCover(card, r);
+        fragment.appendChild(card);
+        if (hasMedia) covers.push([card, r]);
       });
+      railEl.replaceChildren(fragment);
+      covers.forEach(([card, item]) => watchCover(card, item));
     };
     renderAiReels();
     onLangRefresh.push(renderAiReels);
