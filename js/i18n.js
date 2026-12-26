@@ -633,8 +633,6 @@
   };
 
   const UI_AR = {
-    metaTitleIndex: 'زكريا سيرين — مونتير فيديو وموشن جرافيك وVFX',
-    metaDescIndex: 'معرض أعمال ما بعد الإنتاج السينمائي: Video Editing، Motion Graphics، VFX، Color Grading، وAI Video.',
     skip: 'تخطي إلى المحتوى',
     npPrefix: 'يُعرض الآن:',
     getInTouch: 'تواصل معي',
@@ -700,16 +698,6 @@
     svcPre: '// 06: القدرات والخدمات',
     svcTitle: 'مجالات <b>العمل</b>',
     svcLede: 'خدمات متكاملة في <b>ما بعد الإنتاج والتوجيه البصري (Post-Production):</b> بدءاً من المونتاج، وMotion Graphics، وVFX Compositing، وColor Grading، وSound Design، وصولاً إلى تقنيات AI Video.',
-    servicesCards: {
-      'services/video-editing/': { name: 'VIDEO EDITING', desc: 'الأفلام التجارية، الإعلانات، الوثائقيات، وعروض Showreel المصاغة بدقة وإيقاع متقن.' },
-      'services/motion-graphics/': { name: 'MOTION GRAPHICS', desc: 'Kinetic Typography، شارات البداية، الإنفوجرافيك ثنائي وثلاثي الأبعاد، ورسوم البث HUDs.' },
-      'services/visual-effects/': { name: 'VISUAL EFFECTS (VFX)', desc: 'تنظيف اللقطات، إزالة العناصر، استبدال السماء، توسيع المشاهد، وCompositing احترافي.' },
-      'services/color-grading/': { name: 'COLOR GRADING', desc: 'توحيد ألوان اللقطات، بناء الطابع السينمائي في DaVinci Resolve، وتسليم ماستر HDR.' },
-      'services/sound-design/': { name: 'SOUND DESIGN', desc: 'مؤثرات Foley، الطبقات الصوتية، والمكساج النهائي المتوافق مع معايير البث.' },
-      'services/creative-direction/': { name: 'CREATIVE DIRECTION', desc: 'صياغة المفاهيم البصرية للحملات والإعلانات من الـ Treatment حتى النسخة النهائية.' },
-      'services/event-coverage/': { name: 'EVENT COVERAGE', desc: 'المؤتمرات والمهرجانات ومونتاج التغطيات السريعة (Same-day edits) أثناء الحدث.' },
-      'services/ai-workflows/': { name: 'AI WORKFLOWS', desc: 'توليد اللقطات بالـ AI، ورفع الدقة، وترميم الأرشيف ضمن خط إنتاج احترافي متكامل.' },
-    },
     pipePre: '// 07: مراحل العمل',
     pipeTitle: 'الخط <b>الزمني</b>',
     pipeProgress: 'التقدم',
@@ -757,171 +745,6 @@
     modalToolsLbl: 'TOOLS:',
     modalTcFmt: dur => `24 FPS · ${dur} · MASTER`,
     defaultProject: 'مشروع',
-    svcPage: {
-      home: 'الرئيسية',
-      services: 'الخدمات',
-      location: '// إندونيسيا · متاح للعمل عالمياً',
-      theWork: '// طبيعة العمل',
-      whatCovers: '// ما تشمله الخدمة',
-      selectedWork: '// أعمال مختارة',
-      seeAllWork: 'عرض كل الأعمال',
-      faq: '// أسئلة شائعة',
-      otherServices: '// خدمات أخرى',
-      discuss: 'ناقش مشروعك',
-      viewPortfolio: 'استعرض الأعمال',
-      contact: 'تواصل معي',
-      dlLabels: {
-        Service: 'الخدمة',
-        Based: 'المقر',
-        'Editing & motion': 'الخبرة منذ',
-        Availability: 'التوفر',
-        Artist: 'الفنان',
-      },
-      dlValues: {
-        Indonesia: 'إندونيسيا',
-        'Since 2016': 'منذ 2016',
-        'Remote · Worldwide': 'عن بُعد · متاح عالمياً',
-        'Zakaria Sirin': 'Zakaria Sirin',
-      },
-      pages: {
-        'video-editing': {
-          title: 'Video Editing',
-          metaTitle: 'Video Editing | Zakaria Sirin',
-          p1: 'اختيار اللقطات وبناء السرد وإيقاع القطع هي العناصر التي تحدد كيف يعيش المشاهد قصة فيلمك منذ الإطار الأول.',
-          p2: 'أفلام العلامات التجارية، الإعلانات، الوثائقيات، وعروض Showreel المصاغة بدقة وتأثير.',
-          prepH3: 'التجهيز لمشروع Video Editing',
-          prepP: 'اللقطات الخام، الـ Brief الإبداعي، المراجع البصرية للمونتاج، والمدة المستهدفة.',
-          covers: [
-            'انتقاء اللقطات وبناء الـ Rough Cut للسرد القصصي',
-            'مزامنة الحوار والموسيقى وإيقاع المشاهد',
-            'القطع النهائي وتجهيز المقاسات لكل المنصات',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Video Editing؟', a: 'اللقطات الخام، الـ Brief الإبداعي، المراجع البصرية للمونتاج، والمدة المستهدفة.' },
-            { q: 'كيف تتم إدارة المسودات ومقاسات العرض للمنصات؟', a: 'يبدأ بناء الإيقاع بمسودة أولية (Rough Cut) قبل الضبط النهائي وإخراج مقاسات 16:9 الرئيسية و9:16 للمنصات الاجتماعية.' },
-          ],
-        },
-        'motion-graphics': {
-          title: 'Motion Graphics',
-          metaTitle: 'Motion Graphics | Zakaria Sirin',
-          p1: 'الحركة المدروسة تساعد الجمهور على استيعاب الأفكار المعقدة بسرعة، من تعريفات المتحدثين إلى استعراض المنتجات.',
-          p2: 'الـ Kinetic Typography، شارات العناوين، الإنفوجرافيك 2D/3D، ورسوم البث التلفزيوني.',
-          prepH3: 'التجهيز لمشروع Motion Graphics',
-          prepP: 'الشعارات بصيغة Vector، دليل الهوية البصرية (Brand Guidelines)، النصوص المعتمدة، ومراجع الأسلوب الحركي.',
-          covers: [
-            'Kinetic Typography وتحريك العناوين',
-            'الشرائط التعريفية والرسوم البيانية والإنفوجرافيك',
-            'Motion Design متوافق مع الهوية البصرية للعلامة',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Motion Graphics؟', a: 'الشعارات، دليل الهوية البصرية، النصوص، ومراجع الأسلوب الحركي.' },
-            { q: 'ما الملفات المطلوبة قبل بدء التحريك؟', a: 'مشاركة الشعارات بصيغة Vector ومواصفات الخطوط والنصوص المعتمدة ودليل الهوية يضمن توافق التحريك بدقة.' },
-          ],
-        },
-        'visual-effects': {
-          title: 'Visual Effects (VFX)',
-          metaTitle: 'Visual Effects | Zakaria Sirin',
-          p1: 'كل عنصر بصري مضاف يجب أن يطابق إضاءة المشهد الأصلي ومنظوره وحركة الكاميرا بشكل طبيعي.',
-          p2: 'تنظيف اللقطات (Clean-up)، إزالة العناصر، استبدال السماء، توسيع مواقع التصوير، والـ Compositing المتقن.',
-          prepH3: 'التجهيز لمشروع VFX',
-          prepP: 'لقطات الكاميرا الأصلية، أكواد الزمن للمشاهد المطلوبة، والمراجع البصرية للشكل النهائي.',
-          covers: [
-            'التتبع ثلاثي الأبعاد (3D Tracking) للكاميرا والعناصر',
-            'تنظيف اللقطات وإزالة المعدات واستبدال السماء والمواقع',
-            'Compositing نظيف ومطابقة تحبيب الفيلم',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Visual Effects؟', a: 'لقطات الكاميرا الأصلية، التايم كود، ومراجع الشكل النهائي.' },
-            { q: 'ما الصيغ الأفضل للـ VFX Compositing؟', a: 'لقطات الكاميرا بالدقة الكاملة أو تسلسلات الصور غير المضغوطة تمنح تتبعاً وعزلاً وتطابقاً أدق بدون آثار ضغط.' },
-          ],
-        },
-        'color-grading': {
-          title: 'Color Grading',
-          metaTitle: 'Color Grading | Zakaria Sirin',
-          p1: 'تناسق الألوان من لقطة لأخرى يحافظ على المزاج البصري للقصة حتى عند التصوير بأوقات أو كاميرات مختلفة.',
-          p2: 'مطابقة اللقطات (Shot Matching)، بناء الطابع السينمائي في DaVinci Resolve، وتسليم نسخ HDR.',
-          prepH3: 'التجهيز لمشروع Color Grading',
-          prepP: 'اعتماد القطع النهائي (Picture Lock)، تفاصيل ملف الألوان/الكاميرا، والمراجع اللونية.',
-          covers: [
-            'تصحيح التعريض وتوازن اللون الأبيض',
-            'مطابقة الألوان بين الكاميرات المتعددة',
-            'بناء الطابع السينمائي وتصدير النسخة النهائية',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Color Grading؟', a: 'اعتماد القطع النهائي، بيانات ملف ألوان الكاميرا، والمراجع اللونية.' },
-            { q: 'متى يبدأ الـ Color Grading في خط الإنتاج؟', a: 'يبدأ أفضل ما يكون بعد اعتماد المونتاج النهائي باستخدام XML/EDL مع ملفات الكاميرا الخام أو عالية الجودة.' },
-          ],
-        },
-        'sound-design': {
-          title: 'Sound Design',
-          metaTitle: 'Sound Design | Zakaria Sirin',
-          p1: 'أجواء المكان والحركة الملموسة والصمت المتعمد تصنع الثقل العاطفي لكل مشهد بما يتجاوز الصورة.',
-          p2: 'مؤثرات Foley، الانتقالات الصوتية، بناء الطبقات، والمكساج النهائي وفق معايير البث.',
-          prepH3: 'التجهيز لمشروع Sound Design',
-          prepP: 'اعتماد المونتاج النهائي (Picture Lock)، المسارات الصوتية المنفصلة، ومراجع الطابع الصوتي.',
-          covers: [
-            'تنقية الحوارات وبناء الفضاء الصوتي للمشهد',
-            'مؤثرات Foley والانتقالات الصوتية السينمائية',
-            'مكساج الموسيقى وتوازنها بوضوح مع الصوت والحوار',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Sound Design؟', a: 'اعتماد المونتاج النهائي، مسارات الصوت المنفصلة، ومراجع الطابع العام.' },
-            { q: 'ما ملفات الصوت التي تسرّع المكساج النهائي؟', a: 'فصل مسارات الحوار والصوت الخام أو تصدير OMF/AAF يسهّل تنقية الضوضاء وتوزيع Foley وموازنة الموسيقى.' },
-          ],
-        },
-        'creative-direction': {
-          title: 'Creative Direction',
-          metaTitle: 'Creative Direction | Zakaria Sirin',
-          p1: 'تُترجم رسائل الحملة إلى كادرات مدروسة وألوان وإيقاع متناغم يمكن لفريق الإنتاج تنفيذه بسلاسة.',
-          p2: 'أفكار بصرية للحملات والإعلانات، يتم توجيهها من المعالجة الفنية (Treatment) حتى التسليم النهائي.',
-          prepH3: 'التجهيز لمشروع Creative Direction',
-          prepP: 'أهداف الحملة، الجمهور المستهدف، الرسالة الجوهرية، ودليل الهوية البصرية للعلامة.',
-          covers: [
-            'تطوير الفكرة الإبداعية ومعالجات الإخراج (Treatments)',
-            'لوحات الإلهام والـ Storyboard والتوجيه البصري',
-            'الإشراف البصري من الفكرة حتى القطع النهائي',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Creative Direction؟', a: 'أهداف الحملة، الجمهور المستهدف، الرسالة الأساسية، ودليل العلامة التجارية.' },
-            { q: 'متى يُفضّل إشراك الـ Creative Direction في الحملة؟', a: 'الانضمام منذ مرحلة ما قبل الإنتاج يوحّد المعالجات البصرية وملاحظات التصوير ومسار Post-Production من اليوم الأول.' },
-          ],
-        },
-        'event-coverage': {
-          title: 'Event Coverage',
-          metaTitle: 'Event Coverage | Zakaria Sirin',
-          p1: 'تُبنى التغطية حول جدول الفعالية لتجتمع الكلمات الرئيسية وتفاعل الجمهور وأجواء المكان في مونتاج مترابط.',
-          p2: 'تغطية المؤتمرات والمهرجانات ومونتاج التغطيات السريعة (Same-day edits) أثناء استمرار الزخم.',
-          prepH3: 'التجهيز لمشروع Event Coverage',
-          prepP: 'تفاصيل الموقع، جدول الفعالية الزمني، تصاريح التصوير، ومواعيد التسليم المطلوبة.',
-          covers: [
-            'تخطيط اللقطات بما يتوافق مع جدول الفعالية',
-            'توثيق الجلسات والكلمات الرئيسية وأجواء الحدث',
-            'أفلام ملخص الفعاليات والـ Same-day edits السريعة',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع Event Coverage؟', a: 'تفاصيل الموقع، جدول الفعالية، تصاريح التصوير، ومواعيد التسليم.' },
-            { q: 'هل يمكن تسليم ملخصات الفيديو أثناء استمرار الفعالية؟', a: 'نعم؛ يتم سحب بطاقات الكاميرا في الموقع وفق الجدول الزمني لإصدار ملخصات فورية قبل المونتاج الكامل للفعالية.' },
-          ],
-        },
-        'ai-workflows': {
-          title: 'AI Workflows',
-          metaTitle: 'AI Workflows | Zakaria Sirin',
-          p1: 'تبدأ مسارات الذكاء الاصطناعي من مراجع بصرية مدروسة، ثم تُنتقى اللقطات المولّدة وتُصقل وتُدمج مباشرة في المونتاج.',
-          p2: 'توليد اللقطات بالـ AI، ورفع الدقة (Upscaling)، وترميم الأرشيف ضمن خط إنتاج جاهز للبث.',
-          prepH3: 'التجهيز لمشروع AI Workflows',
-          prepP: 'الـ Storyboard، المراجع البصرية، الملفات المصدرية، ومواصفات الإخراج المطلوبة.',
-          covers: [
-            'استكشاف الأسلوب البصري وأصول التصور المبدئي',
-            'توليد اللقطات الإبداعية وتنقيحها بدقة',
-            'رفع جودة اللقطات وترميم المواد الأرشيفية',
-          ],
-          faq: [
-            { q: 'ماذا أحتاج لتجهيز مشروع AI Workflows؟', a: 'الـ Storyboard، المراجع البصرية، المواد المصدرية، ومواصفات المخرجات.' },
-            { q: 'كيف تندمج اللقطات المولّدة بالـ AI داخل المونتاج الحقيقي؟', a: 'تُوجّه اللقطات المولّدة وفق مراجع أسلوب ثابتة وتُرفع دقتها وتُطابق ألوانها لتندمج بسلاسة مع لقطات الكاميرا الحقيقية.' },
-          ],
-        },
-      },
-    },
   };
 
   /* Snapshot clean English defaults once for reversible toggling */
@@ -959,32 +782,25 @@
 
   const isServicePage = !!document.querySelector('.columns article');
 
-  let currentLang = (() => {
-    if (document.documentElement.dataset.entryLang === 'ar') {
-      try {
-        const q = new URLSearchParams(location.search).get('lang');
-        if (q !== 'en') {
-          localStorage.setItem(STORAGE_KEY, 'ar');
-          return 'ar';
-        }
-      } catch {}
-      return 'ar';
+  // The URL determines the language. Honor legacy ?lang= links without
+  // letting a previous visit override the language of a shared URL.
+  const currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  const languageUrl = lang => {
+    const url = new URL(location.href);
+    const path = url.pathname.replace(/^\/ar\//, '/');
+    url.pathname = lang === 'ar' ? '/ar' + path : path;
+    url.searchParams.delete('lang');
+    return url;
+  };
+  const requestedLang = new URLSearchParams(location.search).get('lang');
+  if (requestedLang === 'en' || requestedLang === 'ar') {
+    const url = languageUrl(requestedLang);
+    if (requestedLang !== currentLang) {
+      location.replace(url.href);
+      return;
     }
-    try {
-      const q = new URLSearchParams(location.search).get('lang');
-      if (q === 'ar' || q === 'en') {
-        localStorage.setItem(STORAGE_KEY, q);
-        return q;
-      }
-      if (isServicePage) {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === 'ar' || saved === 'en') return saved;
-      } else {
-        localStorage.setItem(STORAGE_KEY, 'en');
-      }
-    } catch {}
-    return 'en';
-  })();
+    history.replaceState(history.state, '', url.href);
+  }
 
   const applyData = (lang = currentLang) => {
     const en = clone(EN_DATA);
@@ -1087,157 +903,8 @@
     return DATA;
   };
 
-  const applyStaticServicePage = (lang) => {
-    const slugMatch = location.pathname.match(/\/services\/([^/]+)\//i);
-    if (!slugMatch) return false;
-    const slug = slugMatch[1];
-    const pageAr = UI_AR.svcPage.pages[slug];
-    if (!pageAr) return true;
-
-    document.querySelectorAll('header nav a').forEach(a => {
-      const href = a.getAttribute('href') || '';
-      const hash = href.includes('#') ? '#' + href.split('#')[1] : '';
-      if (lang === 'ar' && UI_AR.nav[hash]) saveText(a, UI_AR.nav[hash]);
-      else restoreText(a);
-    });
-
-    const hdrCta = document.querySelector('header .tools a.button');
-    if (lang === 'ar') saveText(hdrCta, UI_AR.getInTouch);
-    else restoreText(hdrCta);
-
-    const crumb = document.querySelector('.crumb');
-    if (crumb) {
-      if (lang === 'ar') {
-        saveHtml(crumb, `<a href="/ar/">${UI_AR.svcPage.home}</a> / <a href="/ar/#services">${UI_AR.svcPage.services}</a> / ${pageAr.title}`);
-      } else {
-        restoreHtml(crumb);
-      }
-    }
-
-    const loc = document.querySelector('.hero .location');
-    const h1 = document.querySelector('.hero h1');
-    if (!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
-    if (lang === 'ar') {
-      saveText(loc, UI_AR.svcPage.location);
-      saveText(h1, pageAr.title);
-      document.title = pageAr.metaTitle;
-    } else {
-      restoreText(loc);
-      restoreText(h1);
-      if (document.documentElement.dataset.enTitle) {
-        document.title = document.documentElement.dataset.enTitle;
-      }
-    }
-
-    const art = document.querySelector('.columns article');
-    if (art) {
-      const h2 = art.querySelector('h2');
-      const ps = art.querySelectorAll('p');
-      const h3 = art.querySelector('h3');
-      const btn = art.querySelector('a.button');
-      const out = art.querySelector('a.outline');
-      if (lang === 'ar') {
-        saveText(h2, UI_AR.svcPage.theWork);
-        saveText(ps[0], pageAr.p1);
-        saveText(ps[1], pageAr.p2);
-        saveText(h3, pageAr.prepH3);
-        saveText(ps[2], pageAr.prepP);
-        saveText(btn, UI_AR.svcPage.discuss);
-        saveText(out, UI_AR.svcPage.viewPortfolio);
-      } else {
-        [h2, ps[0], ps[1], h3, ps[2], btn, out].forEach(restoreText);
-      }
-    }
-
-    const dts = document.querySelectorAll('.columns dl dt');
-    const dds = document.querySelectorAll('.columns dl dd');
-    dts.forEach(dt => {
-      const key = dt.dataset.enKey || dt.textContent.trim();
-      dt.dataset.enKey = key;
-      if (lang === 'ar' && UI_AR.svcPage.dlLabels[key]) saveText(dt, UI_AR.svcPage.dlLabels[key]);
-      else restoreText(dt);
-    });
-    dds.forEach((dd, idx) => {
-      const key = dd.dataset.enVal || dd.textContent.trim();
-      dd.dataset.enVal = key;
-      if (lang === 'ar') {
-        if (idx === 0) saveText(dd, pageAr.title);
-        else if (UI_AR.svcPage.dlValues[key]) saveText(dd, UI_AR.svcPage.dlValues[key]);
-      } else {
-        restoreText(dd);
-      }
-    });
-
-    const sections = document.querySelectorAll('main > section');
-    if (sections[0]) {
-      const h2 = sections[0].querySelector('h2');
-      const lis = sections[0].querySelectorAll('li');
-      if (lang === 'ar') {
-        saveText(h2, UI_AR.svcPage.whatCovers);
-        lis.forEach((li, i) => { if (pageAr.covers[i]) saveText(li, pageAr.covers[i]); });
-      } else {
-        restoreText(h2);
-        lis.forEach(restoreText);
-      }
-    }
-    if (sections[1]) {
-      const h2 = sections[1].querySelector('h2');
-      const allLink = sections[1].querySelector('a.all');
-      if (lang === 'ar') {
-        saveText(h2, UI_AR.svcPage.selectedWork);
-        saveText(allLink, UI_AR.svcPage.seeAllWork);
-      } else {
-        restoreText(h2);
-        restoreText(allLink);
-      }
-    }
-    if (sections[2]) {
-      const h2 = sections[2].querySelector('h2');
-      const h3s = sections[2].querySelectorAll('h3');
-      const ps = sections[2].querySelectorAll('p');
-      if (lang === 'ar') {
-        saveText(h2, UI_AR.svcPage.faq);
-        pageAr.faq.forEach((item, i) => {
-          saveText(h3s[i], item.q);
-          saveText(ps[i], item.a);
-        });
-      } else {
-        restoreText(h2);
-        h3s.forEach(restoreText);
-        ps.forEach(restoreText);
-      }
-    }
-    if (sections[3]) {
-      const h2 = sections[3].querySelector('h2');
-      if (lang === 'ar') saveText(h2, UI_AR.svcPage.otherServices);
-      else restoreText(h2);
-      sections[3].querySelectorAll('.other a').forEach(a => {
-        const href = a.getAttribute('href') || '';
-        const otherSlug = href.replace(/\.\.\//g, '').replace(/\//g, '');
-        const otherTitle = UI_AR.svcPage.pages[otherSlug]?.title;
-        if (lang === 'ar' && otherTitle) saveText(a, otherTitle);
-        else restoreText(a);
-      });
-    }
-
-    // Home, work and contact links should stay in the selected language.
-    document.querySelectorAll('a[href="/"], a[href^="/#"], a[href="/ar/"], a[href^="/ar/#"]').forEach(a => {
-      a.setAttribute('href', (lang === 'ar' ? '/ar/' : '/') + a.hash);
-    });
-    const ftContact = document.querySelector('footer > a:last-child');
-    if (lang === 'ar') saveText(ftContact, UI_AR.svcPage.contact);
-    else restoreText(ftContact);
-    return true;
-  };
-
   const applyStaticIndexDom = (lang) => {
     const ar = lang === 'ar';
-
-    if (ar) document.title = UI_AR.metaTitleIndex;
-    else {
-      if (!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
-      document.title = document.documentElement.dataset.enTitle;
-    }
 
     const skip = document.querySelector('.skip');
     if (ar) saveText(skip, UI_AR.skip); else restoreText(skip);
@@ -1337,16 +1004,6 @@
       else restoreText(opt);
     });
 
-    document.querySelectorAll('#services .sc-card').forEach(card => {
-      const href = (card.getAttribute('href') || '').replace(/^\.\.\//, '');
-      const cardData = UI_AR.servicesCards[href];
-      if (!cardData) return;
-      const nm = card.querySelector('.sc-name');
-      const ds = card.querySelector('.sc-desc');
-      if (ar) { saveText(nm, cardData.name); saveText(ds, cardData.desc); }
-      else { restoreText(nm); restoreText(ds); }
-    });
-
     const pipeProgLbl = document.querySelector('.pipe-prog > span:first-child');
     if (ar) saveText(pipeProgLbl, UI_AR.pipeProgress); else restoreText(pipeProgLbl);
 
@@ -1370,26 +1027,9 @@
     }
   };
 
-  const syncToggleButtons = (lang) => {
-    const ar = lang === 'ar';
-    document.querySelectorAll('#lang-toggle').forEach(btn => {
-      btn.classList.toggle('is-ar', ar);
-      btn.setAttribute('aria-pressed', String(ar));
-      btn.setAttribute('aria-label', ar ? 'Switch language to English' : 'تبديل اللغة إلى العربية');
-    });
-  };
-
-  const applyAll = (lang = currentLang, emitEvent = false) => {
-    currentLang = lang === 'ar' ? 'ar' : 'en';
-    try { localStorage.setItem(STORAGE_KEY, currentLang); } catch {}
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    applyData(currentLang);
-    if (!applyStaticServicePage(currentLang)) applyStaticIndexDom(currentLang);
-    syncToggleButtons(currentLang);
-    if (emitEvent) {
-      dispatchEvent(new CustomEvent('portfolio:langchange', { detail: { lang: currentLang } }));
-    }
+  const setLang = lang => {
+    if (lang === currentLang || !['ar', 'en'].includes(lang)) return;
+    location.assign(languageUrl(lang).href);
   };
 
   const PIPE_STAGES = ['CONCEPT', 'PRE-PROD', 'SHOOT', 'EDIT', 'MOTION', 'VFX', 'COLOR', 'SOUND', 'DELIVER'];
@@ -1562,39 +1202,23 @@
 
   window.PORTFOLIO_I18N = {
     getLang: () => currentLang,
-    setLang: (lang) => applyAll(lang, true),
-    toggleLang: () => {
-      const hash = location.hash || '';
-      if (document.documentElement.dataset.entryLang === 'ar' && currentLang === 'ar') {
-        try { localStorage.setItem(STORAGE_KEY, 'en'); } catch {}
-        location.href = '../' + hash;
-        return;
-      }
-      if (!isServicePage && document.documentElement.dataset.entryLang !== 'ar' && currentLang === 'en') {
-        try { localStorage.setItem(STORAGE_KEY, 'ar'); } catch {}
-        location.href = 'ar/' + hash;
-        return;
-      }
-      applyAll(currentLang === 'ar' ? 'en' : 'ar', true);
-    },
+    setLang,
+    toggleLang: () => setLang(currentLang === 'ar' ? 'en' : 'ar'),
     applyData,
     t,
     trackEvent,
   };
 
-  applyAll(currentLang, false);
+  try { localStorage.setItem(STORAGE_KEY, currentLang); } catch {}
+  applyData(currentLang);
+  if (!isServicePage) applyStaticIndexDom(currentLang);
 
-  document.addEventListener('click', e => {
-    const btn = e.target.closest('#lang-toggle');
-    if (btn) window.PORTFOLIO_I18N.toggleLang();
-  });
-
-  addEventListener('pageshow', e => {
-    if (!e.persisted || !isServicePage) return;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      const next = (saved === 'ar' || saved === 'en') ? saved : 'en';
-      if (next !== currentLang) applyAll(next, true);
-    } catch {}
-  });
+  const toggle = document.getElementById('lang-toggle');
+  if (toggle) {
+    const syncLink = () => {
+      toggle.href = languageUrl(toggle.hreflang).href;
+    };
+    syncLink();
+    addEventListener('hashchange', syncLink);
+  }
 })();
