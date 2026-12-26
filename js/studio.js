@@ -1727,6 +1727,32 @@
 
   const mqPhoneGrid = matchMedia('(max-width: 900px)');
 
+  // Build the initially off-screen project cards in small, cancellable jobs.
+  // Their fragment is committed atomically (same order and same contents).
+  // Direct hash links and user-triggered filters remain synchronous.
+  const buildCardBatches = (items, build, finish, isCurrent, batched) => {
+    if (!batched) {
+      items.forEach(build);
+      if (isCurrent()) finish();
+      return;
+    }
+    let next = 0;
+    const run = () => {
+      if (!isCurrent()) return;
+      const started = performance.now();
+      let count = 0;
+      do {
+        if (next >= items.length) break;
+        build(items[next], next);
+        next++;
+        count++;
+      } while (next < items.length && count < (IS_MOBILE ? 6 : 10) && performance.now() - started < 8);
+      if (next < items.length) setTimeout(run, 0);
+      else if (isCurrent()) finish();
+    };
+    setTimeout(run, 0);
+  };
+
   const setupGrid = ({ getList, getCats, list, cats, filtersId, gridId, countId, allowFeat, isArch }) => {
     const fEl = document.getElementById(filtersId);
     const gEl = document.getElementById(gridId);
@@ -1734,6 +1760,7 @@
     if (!fEl || !gEl) return;
 
     let activeCat = 'all';
+    let renderGeneration = 0;
 
     const syncFeatLayout = () => {
       if (!allowFeat) return;
@@ -1744,8 +1771,10 @@
       });
     };
 
-    const renderCards = (cat) => {
+    const renderCards = (cat, batched = false) => {
       activeCat = cat;
+      const generation = ++renderGeneration;
+      const isCurrent = () => generation === renderGeneration;
       const curList = getList ? getList() : (list || []);
       const curCats = getCats ? getCats() : (cats || {});
       const filtered = (cat === 'all' ? curList : curList.filter(p => p.cat === cat))
@@ -1759,7 +1788,7 @@
       let vertWrap = null;
       const step = mqPhoneGrid.matches ? 3 : 4;
 
-      filtered.forEach((p, i) => {
+      buildCardBatches(filtered, (p, i) => {
         const isVert = !!(p.vertical || p.aspect === '9:16' || p.aspect === '4:5' || p.aspect === '3:4');
         const isFeat = !isVert && allowFeat && (horizIdx % step === 0);
 
@@ -1809,9 +1838,12 @@
           else fragment.appendChild(card);
         }
         covers.push([card, p]);
-      });
-      gEl.replaceChildren(fragment);
-      covers.forEach(([card, item]) => watchCover(card, item));
+      }, () => {
+        gEl.replaceChildren(fragment);
+        // A viewport resize during the build can change the featured-card cadence.
+        if ((mqPhoneGrid.matches ? 3 : 4) !== step) syncFeatLayout();
+        covers.forEach(([card, item]) => watchCover(card, item));
+      }, isCurrent, batched);
     };
 
     const renderFilters = () => {
@@ -1843,7 +1875,7 @@
     }
 
     renderFilters();
-    renderCards('all');
+    renderCards('all', !location.hash);
     onLangRefresh.push(() => {
       renderFilters();
       renderCards(activeCat);
@@ -1866,12 +1898,15 @@
     const railEl = document.getElementById('ai-rail');
     const countEl = document.getElementById('ai-count');
 
-    const renderAiReels = () => {
+    let renderGeneration = 0;
+    const renderAiReels = (batched = false) => {
       if (!D.aiReels || !railEl) return;
+      const generation = ++renderGeneration;
+      const isCurrent = () => renderGeneration === generation;
       if (countEl) countEl.textContent = T('aiCount', D.aiReels.length);
       const fragment = document.createDocumentFragment();
       const covers = [];
-      D.aiReels.forEach((r, i) => {
+      buildCardBatches(D.aiReels, (r, i) => {
         const path = projectPath(r);
         const card = document.createElement(path ? 'a' : 'button');
         if (path) card.href = path;
@@ -1917,12 +1952,13 @@
         addH(card, true);
         fragment.appendChild(card);
         if (hasMedia) covers.push([card, r]);
-      });
-      railEl.replaceChildren(fragment);
-      covers.forEach(([card, item]) => watchCover(card, item));
+      }, () => {
+        railEl.replaceChildren(fragment);
+        covers.forEach(([card, item]) => watchCover(card, item));
+      }, isCurrent, batched);
     };
-    renderAiReels();
-    onLangRefresh.push(renderAiReels);
+    renderAiReels(!location.hash);
+    onLangRefresh.push(() => renderAiReels());
 
     if (typeEl && D.aiPrompts?.length) {
       let pi = 0, ci = 0, del = false;
