@@ -73,6 +73,12 @@ window.PORTFOLIO_DATA = {
   },
 
   // 3. Before / after VFX breakdown
+  // These three IDs control the home page and their display order only.
+  // For a gallery-only breakdown, add a shot below with a unique id and slug,
+  // beforeVimeoId, afterVimeoId, final poster/frame and project copy. Add its
+  // AR_SHOTS translation in js/i18n.js and its video IDs in scripts/video-metadata.json.
+  // Run node scripts/build-work.cjs and commit the generated pages and sitemap.
+  homeShotIds: ['af-01', 'af-02', 'af-03'],
   shots: [
     {
       id: 'af-01',
@@ -1810,3 +1816,13 @@ window.PORTFOLIO_DATA = {
     instagramUrl: 'https://www.instagram.com/with_zakaria11/',
   },
 };
+
+// Offer a smaller Vimeo image only for covers with a known width. Keep the
+// original poster as the canonical thumbnail and the fallback for all players.
+for (const item of [...window.PORTFOLIO_DATA.projects, ...window.PORTFOLIO_DATA.aiReels]) {
+  const width = item.poster?.match(/^https:\/\/i\.vimeocdn\.com\/video\/[^?]+_(960|1280)(?=\?|$)/)?.[1];
+  if (width) {
+    const small = item.poster.replace('_'+width, '_640');
+    item.posterSrcset = small+' 640w, '+item.poster+' '+width+'w';
+  }
+}

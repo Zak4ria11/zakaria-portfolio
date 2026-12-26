@@ -329,13 +329,19 @@ addEventListener('portfolio:langchange', updateClock);
           if (item.vimeoHash) btn.type = 'button';
           btn.className = 'still';
           btn.setAttribute('aria-label', T('playAria', item.title) || `Play ${item.title}`);
-          const fallbackSrc = item.youtubeId
-            ? `https://i.ytimg.com/vi/${encodeURIComponent(item.youtubeId)}/hqdefault.jpg`
-            : `https://vumbnail.com/${encodeURIComponent(item.vimeoId)}.jpg`;
+          // Reuse the responsive static image so the HTML and the JS gallery
+          // make one request for the same cover, even on language changes.
+          const img = links[index].querySelector('img').cloneNode(false);
+          img.alt = item.title;
+          if (item.poster && img.getAttribute('src') !== item.poster) {
+            img.removeAttribute('srcset');
+            img.src = item.poster;
+          }
+          img.addEventListener('error', () => img.removeAttribute('srcset'), {once:true});
           btn.innerHTML = `
-            <img src="${esc(fallbackSrc)}" alt="${esc(item.title)}" width="1280" height="720" loading="lazy" />
             <div class="still-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></i></div>
             <span class="${isAR(item.title) ? 'ar' : ''}"><small>${esc(cat)} · ${esc(item.duration || '01:00')}</small>${esc(item.title)}</span>`;
+          btn.prepend(img);
           btn.addEventListener('click', (event) => {
             if (btn.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
             event.preventDefault();
@@ -348,17 +354,6 @@ addEventListener('portfolio:langchange', updateClock);
           });
           bindSfx(btn);
           gallery.appendChild(btn);
-
-          if (item.vimeoId) {
-            const img = btn.querySelector('img');
-            const vUrl = item.vimeoHash
-              ? `https://vimeo.com/${item.vimeoId}/${item.vimeoHash}`
-              : `https://vimeo.com/${item.vimeoId}`;
-            fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(vUrl)}&width=1280`, { cache: 'no-store' })
-              .then(r => (r.ok ? r.json() : null))
-              .then(d => { if (d && d.thumbnail_url && img.isConnected) img.src = d.thumbnail_url; })
-              .catch(() => {});
-          }
         });
       };
 

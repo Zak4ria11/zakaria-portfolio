@@ -691,6 +691,7 @@ header > nav, body > nav {
   position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center;
   opacity: .72; transition: opacity .4s, scale .8s var(--ease-out);
 }
+.wc-thumb img, .ai-art img { width:100%; height:100%; object-fit:cover; display:block; }
 .wc:hover .wc-thumb { opacity: .92; scale: 1.04; }
 .wc-art { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; opacity: .22; pointer-events: none; }
 .wc-art svg { width: 46%; height: 46%; }

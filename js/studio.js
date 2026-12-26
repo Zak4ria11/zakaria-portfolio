@@ -745,11 +745,34 @@
           ? `https://player.vimeo.com/video/${encodeURIComponent(source.vimeoId)}?background=1&autoplay=1&loop=1&muted=1&playsinline=1&quality=720p&api=1&dnt=1`
           : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(source.youtubeId)}&controls=0&modestbranding=1&rel=0`;
         let heroShown = false;
+        let cover;
         let showFallback = 0;
+        // A loaded iframe can still contain an error page. Keep a real cover
+        // until playback starts, without competing with a fast video load.
+        const showCover = () => {
+          if (heroShown || cover || !heroVisible || cinemaOpen) return;
+          const item = D.projects?.find(p => p.vimeoId === source.vimeoId);
+          if (!item?.poster) return;
+          const image = new Image();
+          cover = image;
+          cover.className = 'h-bg-img';
+          cover.alt = '';
+          cover.onload = () => {
+            if (heroShown || cover !== image) return;
+            bgWrap.prepend(cover);
+            markReady(cover);
+          };
+          if (item.posterSrcset) {
+            cover.sizes = '100vw';
+            cover.srcset = item.posterSrcset;
+          }
+          cover.src = item.poster;
+        };
         const showHero = () => {
           if (heroShown) return;
           heroShown = true;
           clearTimeout(showFallback);
+          cover?.remove();
           markReady(f);
         };
         const postHero = (method, value) => {
@@ -760,14 +783,14 @@
         };
         if (source.vimeoId) {
           addEventListener('message', (ev) => {
-            if (ev.source !== f.contentWindow) return;
+            if (ev.origin !== 'https://player.vimeo.com' || ev.source !== f.contentWindow) return;
             try {
               const msg = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
               if (!msg) return;
               if (msg.event === 'ready') {
                 postHero('addEventListener', 'play');
                 postHero('addEventListener', 'timeupdate');
-                postHero('play');
+                postHero(heroVisible && !document.hidden ? 'play' : 'pause');
               } else if (msg.event === 'play' || (msg.event === 'timeupdate' && (!msg.data || msg.data.seconds >= 0))) {
                 showHero();
               }
@@ -776,26 +799,34 @@
           f.addEventListener('load', () => {
             postHero('addEventListener', 'play');
             postHero('addEventListener', 'timeupdate');
-            postHero('play');
-            showFallback = setTimeout(showHero, 8000);
+            postHero(heroVisible && !document.hidden ? 'play' : 'pause');
           });
         } else {
           f.addEventListener('load', showHero);
         }
-        let heroVisible = true;
+        let heroVisible = false;
         syncHeroEmbed = () => {
+          clearTimeout(showFallback);
           if (cinemaOpen) {
             if (f.isConnected) f.remove();
+            f.classList.remove('rdy');
+            heroShown = false;
+            if (cover && !cover.isConnected) cover = null;
+            return;
+          }
+          if (!heroVisible || document.hidden) {
+            if (f.isConnected) postHero('pause');
             return;
           }
           if (!f.isConnected) bgWrap.appendChild(f);
-          postHero(heroVisible ? 'play' : 'pause');
+          if (!heroShown && source.vimeoId) showFallback = setTimeout(showCover, 3000);
+          postHero('play');
         };
+        document.addEventListener('visibilitychange', syncHeroEmbed);
         new IntersectionObserver(([entry]) => {
           heroVisible = entry.isIntersecting;
           if (!document.body.classList.contains('is-sliding')) syncHeroEmbed();
         }).observe(bgWrap);
-        syncHeroEmbed();
       }
     }
   })();
@@ -1113,22 +1144,16 @@
         el.setAttribute('src', el.dataset.src);
       }
     };
-    const shotWarmQueue = [];
-    let shotsWarmed = false;
-    const warmShots = () => {
-      if (shotsWarmed) return;
-      shotsWarmed = true;
-      shotWarmQueue.forEach((fn, idx) => setTimeout(fn, idx * 350));
-    };
-    addEventListener('scroll', warmShots, { once: true, passive: true });
-    addEventListener('touchstart', warmShots, { once: true, passive: true });
-
+    // Loading every comparison on first touch competes with the opening reel.
+    // Let the existing proximity observer request only the approaching pair.
+    let shotFrame = 0;
     const shotObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const fig = entry.target;
         if (entry.isIntersecting) {
           visibleShots.add(fig);
           if (fig.__onShotEnter) fig.__onShotEnter();
+          if (!shotFrame) shotFrame = requestAnimationFrame(loop);
         } else {
           visibleShots.delete(fig);
           if (fig.__onShotLeave) fig.__onShotLeave();
@@ -1136,8 +1161,19 @@
       }
     }, { rootMargin: '500px 0px' });
 
-    D.shots.forEach((shot, shotIdx) => {
-      const curShot = () => D.shots?.[shotIdx] || shot;
+    const picks = D.homeShotIds || D.shots.map(shot => shot.id);
+    const featured = picks.slice(0, 3).map(id => D.shots.find(shot => shot.id === id)).filter(Boolean);
+    const allLink = document.querySelector('#shots .project-link');
+    const updateLink = () => {
+      const count = D.shots.filter(s => s.slug && !s.vimeoHash).length;
+      if (!allLink || count <= featured.length) return;
+      allLink.textContent = document.documentElement.lang === 'ar'
+        ? `كل مشاريع المؤثرات البصرية (${count}) ↗` : `View all VFX breakdowns (${count}) ↗`;
+    };
+    updateLink();
+    onLangRefresh.push(updateLink);
+    featured.forEach(shot => {
+      const curShot = () => D.shots.find(s => s.id === shot.id) || shot;
       const renderLayer = (side, vimeoId, mp4Url, label, cropTb = false) => {
         const cls = `sh-v sh-${side}${cropTb ? ' crop-tb' : ''}`;
         if (vimeoId) {
@@ -1249,11 +1285,6 @@
         elBefore.addEventListener('load', syncBoth, { once: true });
         elAfter.addEventListener('load', syncBoth, { once: true });
       }
-      shotWarmQueue.push(() => {
-        hydrateShotLayer(elBefore);
-        hydrateShotLayer(elAfter);
-      });
-
       playBtn.addEventListener('click', () => {
         playing = !playing;
         playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
@@ -1399,7 +1430,7 @@
       });
     });
 
-    // Initial render + shared rAF loop
+    // Stop scheduling canvas work while the entire section is off screen.
     let last = performance.now();
     let elapsed = 0;
     const loop = (now) => {
@@ -1407,9 +1438,8 @@
       last = now;
       elapsed += dt;
       if (!cinemaOpen && visibleShots.size) runners.forEach(fn => fn(dt, elapsed));
-      requestAnimationFrame(loop);
+      shotFrame = visibleShots.size ? requestAnimationFrame(loop) : 0;
     };
-    requestAnimationFrame(loop);
   })();
 
   /* Cinema modal player */
@@ -1617,7 +1647,6 @@
   });
 
   /* Selected work grid */
-  const vimeoThumbCache = new Map();
 
   const thumbGradFor = (item, idx) => {
     const [c1, c2] = item.palette || (idx % 2 === 0 ? ['#ff2e97', '#2ff0ff'] : ['#b9ff2e', '#7b2cbf']);
@@ -1625,111 +1654,45 @@
     return `radial-gradient(circle at ${25 + (idx * 19) % 55}% ${30 + (idx * 23) % 45}%, ${c1}44, transparent 58%), radial-gradient(circle at ${75 - (idx * 13) % 40}% 70%, ${c2}33, transparent 60%), linear-gradient(${angle}deg, #0b0814, #14091d)`;
   };
 
-  const thumbStyleFor = (item, idx) => {
-    const grad = thumbGradFor(item, idx);
-    if (item.thumbUrl) return `background-image:url('${esc(item.thumbUrl)}'), ${grad}`;
-    if (item.youtubeId) return `background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(item.youtubeId)}/hqdefault.jpg'), ${grad}`;
-    if (item.vimeoId) {
-      const key = item.vimeoHash ? `${item.vimeoId}/${item.vimeoHash}` : String(item.vimeoId);
-      const cached = vimeoThumbCache.get(key);
-      if (typeof cached === 'string') return `background-image:url('${esc(cached)}'), ${grad}`;
-      return `background-image: ${grad}`;
-    }
-    return `background-image: ${grad}`;
+  // The project catalog already has verified covers. Let the browser choose
+  // a size and defer offscreen cards, including the YouTube cover.
+  const cardCover = (item) => {
+    const src = item.thumbUrl || item.poster || (item.youtubeId
+      ? 'https://i.ytimg.com/vi/'+encodeURIComponent(item.youtubeId)+'/hqdefault.jpg' : '');
+    if (!src && !item.vimeoId) return '';
+    const responsive = !item.thumbUrl && item.posterSrcset
+      ? `srcset="${esc(item.posterSrcset)}" sizes="auto, (max-width: 900px) 90vw, 40vw"` : '';
+    return `<img loading="lazy" decoding="async" alt="" ${responsive} ${src ? 'src="'+esc(src)+'"' : ''}>`;
   };
 
-  /* Lazily hydrate card thumbnails ahead of scroll so Hero buffers first without double-image flicker */
-  const thumbQueue = [];
-  let thumbInFlight = 0;
-  let thumbBootUnlocked = false;
-  const unlockThumbs = () => {
-    if (thumbBootUnlocked) return;
-    thumbBootUnlocked = true;
-    drainThumbQueue();
-  };
-  addEventListener('portfolio:heroready', unlockThumbs, { once: true });
-  setTimeout(unlockThumbs, 700);
-
-  function drainThumbQueue() {
-    if (!thumbBootUnlocked) return;
-    while (thumbInFlight < 6 && thumbQueue.length) {
-      const job = thumbQueue.shift();
-      if (!job) continue;
-      thumbInFlight++;
-      job().finally(() => {
-        thumbInFlight--;
-        drainThumbQueue();
-      });
-    }
-  }
-
-  const thumbLazyTasks = new WeakMap();
-  const thumbObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const el = entry.target;
-      thumbObserver.unobserve(el);
-      const run = thumbLazyTasks.get(el);
-      if (run) {
-        thumbLazyTasks.delete(el);
-        run();
-      }
-    }
-  }, { rootMargin: '1000px 0px' });
-
-  /* Fetch single atomic thumbnail from Vimeo oEmbed (fallback to vumbnail only on error) to prevent visual crop swap */
-  const hydrateLiveVimeoThumb = (thumbEl, item, idx) => {
-    if (!thumbEl || item.thumbUrl || !item.vimeoId) return;
-    const id = String(item.vimeoId);
-    const key = item.vimeoHash ? `${id}/${item.vimeoHash}` : id;
-    const grad = thumbGradFor(item, idx);
-    const applyDecodedUrl = (url) => {
-      if (!url || !thumbEl.isConnected) return;
-      const img = new Image();
-      img.onload = () => {
-        if (thumbEl.isConnected) {
-          thumbEl.style.backgroundImage = `url('${url.replace(/'/g, '%27')}'), ${grad}`;
-        }
-      };
-      img.src = url;
-    };
-    const cached = vimeoThumbCache.get(key);
-    if (typeof cached === 'string') { applyDecodedUrl(cached); return; }
-
-    thumbLazyTasks.set(thumbEl, () => {
-      if (!thumbEl.isConnected) return;
-      const c2 = vimeoThumbCache.get(key);
-      if (typeof c2 === 'string') { applyDecodedUrl(c2); return; }
-      const fallbackUrl = `https://vumbnail.com/${encodeURIComponent(id)}.jpg`;
-      if (c2 && typeof c2.then === 'function') {
-        c2.then(url => applyDecodedUrl(url || fallbackUrl));
+  // Repair an unavailable size with the original; refresh via oEmbed only
+  // if that also fails or the project has no stored cover yet.
+  const watchCover = (card, item) => {
+    const img = card.querySelector('.wc-thumb img, .ai-art img');
+    if (!img) return;
+    const repair = async () => {
+      if (!img.isConnected) return;
+      if (img.hasAttribute('srcset') && img.currentSrc !== img.src) {
+        img.removeAttribute('srcset');
         return;
       }
-      let resolveReq;
-      const req = new Promise(res => { resolveReq = res; });
-      vimeoThumbCache.set(key, req);
-      thumbQueue.push(() => {
-        const vimeoUrl = item.vimeoHash ? `https://vimeo.com/${id}/${item.vimeoHash}` : `https://vimeo.com/${id}`;
-        const target = encodeURIComponent(vimeoUrl);
-        return fetch(`https://vimeo.com/api/oembed.json?url=${target}&width=1280`, { cache: 'no-store' })
-          .then(r => (r.ok ? r.json() : null))
-          .then(d => {
-            const url = d && d.thumbnail_url ? d.thumbnail_url : null;
-            if (url) vimeoThumbCache.set(key, url);
-            else vimeoThumbCache.delete(key);
-            resolveReq(url);
-            return url;
-          })
-          .catch(() => {
-            vimeoThumbCache.delete(key);
-            resolveReq(null);
-            return null;
-          });
-      });
-      req.then(url => applyDecodedUrl(url || fallbackUrl));
-      drainThumbQueue();
-    });
-    thumbObserver.observe(thumbEl);
+      img.removeEventListener('error', repair);
+      img.removeAttribute('srcset');
+      if (!item.vimeoId) { img.remove(); return; }
+      const video = 'https://vimeo.com/'+item.vimeoId+(item.vimeoHash ? '/'+item.vimeoHash : '');
+      try {
+        const response = await fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent(video)+'&width=1280');
+        const fresh = response.ok && (await response.json()).thumbnail_url;
+        if (fresh && fresh !== img.src) {
+          img.addEventListener('error',()=>img.remove(),{once:true});
+          img.src = fresh;
+          return;
+        }
+      } catch {}
+      img.remove();
+    };
+    img.addEventListener('error',repair);
+    if (!img.hasAttribute('src')) repair();
   };
 
   const cardArtSvg = (idx) => {
@@ -1789,7 +1752,7 @@
 
         const catLabel = String(curCats[p.cat] || p.cat).toUpperCase();
         card.innerHTML = `
-          <div class="wc-thumb" style="${thumbStyleFor(p, i)}"></div>
+          <div class="wc-thumb" style="background-image:${thumbGradFor(p,i)}">${cardCover(p)}</div>
           <div class="wc-art">${cardArtSvg(i)}</div>
           <div class="wc-ov"></div>
           <div class="wc-frame"></div>
@@ -1823,7 +1786,7 @@
           if (vertWrap) gEl.insertBefore(card, vertWrap);
           else gEl.appendChild(card);
         }
-        hydrateLiveVimeoThumb(card.querySelector('.wc-thumb'), p, i);
+        watchCover(card, p);
       });
     };
 
@@ -1890,7 +1853,7 @@
         else card.type = 'button';
         card.className = 'ai-card';
         const [c1, c2] = r.palette || ['#ff2e97', '#2ff0ff'];
-        const hasMedia = !!(r.thumbUrl || r.vimeoId || r.youtubeId);
+        const hasMedia = !!(r.thumbUrl || r.poster || r.vimeoId || r.youtubeId);
         let artHtml = '';
         if (!hasMedia) {
           let lines = '';
@@ -1906,10 +1869,10 @@
           artHtml = `<svg viewBox="0 0 100 177" preserveAspectRatio="none">${lines}${nodes}</svg>`;
         }
         const artStyle = hasMedia
-          ? thumbStyleFor(r, i)
+          ? 'background-image:'+thumbGradFor(r,i)
           : `background:radial-gradient(circle at 50% 35%, ${c1}33, transparent 60%), linear-gradient(165deg,#0a0813,#0d051a)`;
         card.innerHTML = `
-          <div class="ai-art" style="${artStyle}">${artHtml}</div>
+          <div class="ai-art" style="${artStyle}">${hasMedia ? cardCover(r) : artHtml}</div>
           <div class="ai-noise"></div>
           <div class="ai-scanline"></div>
           <div class="ai-fr"></div>
@@ -1928,7 +1891,7 @@
         });
         addH(card, true);
         railEl.appendChild(card);
-        if (r.vimeoId) hydrateLiveVimeoThumb(card.querySelector('.ai-art'), r, i);
+        if (hasMedia) watchCover(card, r);
       });
     };
     renderAiReels();
@@ -2056,7 +2019,7 @@
 
     const makeRow = (arr) => [...arr, ...arr].map(c => {
       const mark = c.logo
-        ? `<span class="cc-m cc-has-logo"><img class="cc-logo" src="${esc(resPath(c.logo))}" alt="${esc(c.name)} logo" loading="eager" decoding="async" /></span>`
+        ? `<span class="cc-m cc-has-logo"><img class="cc-logo" src="${esc(resPath(c.logo))}" alt="${esc(c.name)} logo" loading="lazy" decoding="async" fetchpriority="low" /></span>`
         : `<span class="cc-m cc-empty" aria-hidden="true"></span>`;
       return `<div class="cc">${mark}<span class="cc-n">${esc(c.name)}</span></div>`;
     }).join('');

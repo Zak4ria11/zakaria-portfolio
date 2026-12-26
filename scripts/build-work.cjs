@@ -22,6 +22,11 @@ const groups = [
   ['breakdowns', data.shots, 'VFX breakdowns', 'مراحل المؤثرات البصرية']
 ];
 const seen = new Set();
+const shotIds = new Set(data.shots.map(s => s.id));
+if (shotIds.size !== data.shots.length || shotIds.has(undefined) ||
+    data.homeShotIds.length !== 3 || new Set(data.homeShotIds).size !== 3 ||
+    data.homeShotIds.some(id => !shotIds.has(id)))
+  throw Error('Use unique shot IDs and select three existing shots in homeShotIds');
 const media = [];
 for (const [group, entries] of groups) {
   for (const p of entries) {
@@ -165,7 +170,9 @@ ${steps.length ? `<button type="button" class="sh-stages-btn" aria-pressed="fals
   }
   const comparisonCard = p => `<div class="breakdown">${comparison(p)}
 <a class="card" href="${href(p)}"><div class="poster"><img loading="lazy" src="${esc(p.poster)}" alt=""></div><strong dir="auto">${esc(titleOf(p))} <span aria-hidden="true">↗</span></strong></a></div>`;
-  const card = p => `<a class="card" href="${href(p)}"><div class="poster"><img loading="lazy" src="${esc(p.poster)}" alt="" width="${p.frame[0]}" height="${p.frame[1]}">${p.duration?'<span dir="ltr">'+esc(p.duration)+'</span>':''}</div><strong dir="auto">${esc(titleOf(p))}</strong></a>`;
+  const sizesFor = p => p.posterSrcset
+    ? `srcset="${esc(p.posterSrcset)}" sizes="auto, (max-width: 810px) 45vw, (max-width: 1050px) 30vw, 23vw" ` : '';
+  const card = p => `<a class="card" href="${href(p)}"><div class="poster"><img loading="lazy" decoding="async" ${sizesFor(p)}src="${esc(p.poster)}" alt="" width="${p.frame[0]}" height="${p.frame[1]}">${p.duration?'<span dir="ltr">'+esc(p.duration)+'</span>':''}</div><strong dir="auto">${esc(titleOf(p))}</strong></a>`;
   render(null,`<div class="intro"><h1>${index}</h1><nav>${groups.map(g=>link('#'+g[0],tr(g[2],g[3]))).join('')}</nav></div>
 ${groups.map(g=>{
     const items=media.filter(p=>p.group===g[0]);
