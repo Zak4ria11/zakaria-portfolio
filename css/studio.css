@@ -1610,3 +1610,9 @@ footer { position: relative; background: var(--ch); border-top: 1px solid var(--
     animation-range: entry 0% entry 28%;
   }
 }
+
+/* Dedicated project links alongside the original player. */
+a.wc, a.ai-card { text-decoration: none; }
+.project-link { display: inline-flex; align-items: center; min-height: 36px; color: var(--lm); font-size: 12px; font-weight: 600; text-underline-offset: 4px; }
+.project-link[hidden] { display: none; }
+.project-link:hover, .project-link:focus-visible { color: var(--cy); }

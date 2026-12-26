@@ -579,6 +579,12 @@
     },
   };
 
+  // The static page generator reads the same translations as the gallery.
+  if (typeof document === 'undefined' && typeof module !== 'undefined') {
+    module.exports = { AR_CATEGORIES, AR_PROJECTS, AR_ROLES, AR_REELS, AR_SHOTS };
+    return;
+  }
+
   /* Keep personal/studio brand names & NLE timeline technical metadata in English */
   const AR_DATA = {
     brandFirst: 'ZAKARIA',

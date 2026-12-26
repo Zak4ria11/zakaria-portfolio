@@ -1445,6 +1445,10 @@
     }
   };
 
+  const projectPath = item => item.slug && !item.vimeoHash
+    ? (document.documentElement.lang === 'ar' ? '/ar/work/' : '/work/') + item.slug + '/'
+    : null;
+
   const openModal = (item, isVertical = false) => {
     if (!modal || !mWrap) return;
     trackEvent(item?.cat === 'showreel' ? 'play_showreel' : 'open_project', {
@@ -1470,6 +1474,13 @@
     if (description) {
       description.textContent = item.description || '';
       description.hidden = !item.description;
+    }
+    const projectLink = document.getElementById('m-project');
+    if (projectLink) {
+      const path = projectPath(item);
+      projectLink.hidden = !path;
+      if (path) projectLink.href = path;
+      else projectLink.removeAttribute('href');
     }
     const roleRow = document.getElementById('m-role');
     const roleVal = document.getElementById('m-role-val');
@@ -1600,7 +1611,9 @@
   });
 
   document.getElementById('sr-open')?.addEventListener('click', () => {
-    openModal({ cat: 'showreel', duration: '01:48', ...(D.showreel || { title: 'SHOWREEL 2026' }) });
+    const reel = D.showreel;
+    const project = D.projects.find(p => reel?.vimeoId && p.vimeoId === reel.vimeoId);
+    openModal({ cat: 'showreel', ...project, ...reel });
   });
 
   /* Selected work grid */
@@ -1765,8 +1778,10 @@
         const isVert = !!(p.vertical || p.aspect === '9:16' || p.aspect === '4:5' || p.aspect === '3:4');
         const isFeat = !isVert && allowFeat && (horizIdx % step === 0);
 
-        const card = document.createElement('button');
-        card.type = 'button';
+        const path = projectPath(p);
+        const card = document.createElement(path ? 'a' : 'button');
+        if (path) card.href = path;
+        else card.type = 'button';
         card.className = `wc${isFeat ? ' feat' : ''}${isVert ? ' vert' : ''}${isArch ? ' arch' : ''}`;
         if (!isVert && allowFeat) card.dataset.hidx = String(horizIdx);
         if (!isVert) horizIdx++;
@@ -1790,7 +1805,11 @@
             </div>
           </div>`;
 
-        card.addEventListener('click', () => openModal(p, isVert));
+        card.addEventListener('click', event => {
+          if (path && (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+          event.preventDefault();
+          openModal(p, isVert);
+        });
         addH(card, true);
 
         if (isVert) {
@@ -1865,8 +1884,10 @@
       if (countEl) countEl.textContent = T('aiCount', D.aiReels.length);
       railEl.innerHTML = '';
       D.aiReels.forEach((r, i) => {
-        const card = document.createElement('button');
-        card.type = 'button';
+        const path = projectPath(r);
+        const card = document.createElement(path ? 'a' : 'button');
+        if (path) card.href = path;
+        else card.type = 'button';
         card.className = 'ai-card';
         const [c1, c2] = r.palette || ['#ff2e97', '#2ff0ff'];
         const hasMedia = !!(r.thumbUrl || r.vimeoId || r.youtubeId);
@@ -1900,7 +1921,11 @@
             <div class="ai-seed">${esc(r.seed)}</div>
           </div>`;
         card.setAttribute('aria-label', T('playAria', r.title));
-        card.addEventListener('click', () => openModal({ ...r, cat: r.cat || 'SHORT-FORM ADS' }, true));
+        card.addEventListener('click', event => {
+          if (path && (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+          event.preventDefault();
+          openModal({ ...r, cat: r.cat || 'SHORT-FORM ADS' }, true);
+        });
         addH(card, true);
         railEl.appendChild(card);
         if (r.vimeoId) hydrateLiveVimeoThumb(card.querySelector('.ai-art'), r, i);
