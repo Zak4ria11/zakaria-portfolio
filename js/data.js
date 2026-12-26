@@ -1020,7 +1020,7 @@ window.PORTFOLIO_DATA = {
       year: '2025',
       hi: true,
       palette: ['#ff2e97', '#b9ff2e'],
-      duration: '03:20',
+      duration: '02:55',
       youtubeId: '0OCZsTs9DvQ',
     },
   ],
