@@ -1,0 +1,108 @@
+/* VFX comparisons use the same palette and split direction as the studio. */
+#breakdowns .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+.breakdown {min-width:0;display:flex;flex-direction:column}
+.breakdown .card {display:block}
+.breakdown .card strong {font:500 22px/1.4 var(--title)}
+.breakdown .card span {color:var(--lime)}
+.breakdown .sh {display:contents}
+.breakdown .sh-stages-btn {order:2;align-self:flex-start}
+.sh[hidden],.sh:not([hidden]) + .card .poster,.is-comparing .player,.is-comparing .stages {display:none}
+.sh {--bd:var(--line);--cy:var(--cyan);--lm:var(--lime);--fn:var(--mono);--fh:var(--title);--wh:var(--ink);--sv:var(--muted);--bk:#060509;--md:#9389a9}
+.sh-media {position:relative;container-type:inline-size}
+.sh-stage {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden;
+  isolation: isolate; contain: paint;
+  background: #000; border: 1px solid var(--bd); --x: 50%; transition: border-color .3s;
+}
+.sh:hover .sh-stage { border-color: rgba(255, 46, 151, .4); }
+.sh-stage:focus-within { outline: 2px solid var(--cy); outline-offset: 2px; }
+.sh-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; border: none; pointer-events: none; }
+.sh-v.crop-tb { top: -16.67%; bottom: auto; height: 133.34%; }
+.sh-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.sh-seam {
+  position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px;
+  background: var(--lm); box-shadow: 0 0 14px rgba(185, 255, 46, .7); pointer-events: none; z-index: 4;
+}
+.sh-grip {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(8, 6, 14, .56);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--lm); display: grid; place-items: center;
+}
+.sh-grip::before { content: "\2039\00a0\203a"; font-family: var(--fn); font-size: 15px; font-weight: 700; color: var(--lm); }
+.sh-lab {
+  position: absolute; bottom: 10px; z-index: 4; font-family: var(--fn);
+  font-size: 9.5px; letter-spacing: .2em; padding: 4px 9px;
+  background: rgba(8, 6, 14, .54); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  pointer-events: none; transition: opacity .25s;
+}
+.sh-lab-b { left: 10px; color: var(--cy); border-left: 2px solid var(--cy); }
+.sh-lab-a { right: 10px; color: var(--lm); border-right: 2px solid var(--lm); }
+.sh-range {
+  position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; margin: 0;
+  appearance: none; -webkit-appearance: none; background: transparent; cursor: ew-resize; opacity: 0;
+}
+.sh-play {
+  position: absolute; top: 10px; right: 10px; z-index: 6; min-width: 44px; min-height: 44px;
+  border: 1px solid rgba(242, 238, 252, .32); background: rgba(8, 6, 14, .54);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--wh); cursor: pointer; display: grid; place-items: center;
+  transition: border-color .25s, color .25s;
+}
+.sh-play:hover { border-color: var(--lm); color: var(--lm); }
+.sh-staging .sh-v { opacity: 0; visibility: hidden; pointer-events: none; z-index: 0; transition: opacity .3s; }
+.sh-staging .sh-v:not(.sh-layer-on) { clip-path: inset(100%) !important; }
+.sh-staging .sh-v.sh-layer-on { display: block; visibility: visible; opacity: 1; clip-path: none !important; z-index: 3; }
+.sh-staging .sh-range, .sh-staging .sh-seam, .sh-staging .sh-lab { display: none; }
+.sh-steps { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 9; display: none; gap: 6px; list-style: none; }
+.sh-step-btn {
+  flex: 1; min-width: 0; min-height: 44px; width: 100%; border: 1px solid rgba(255, 255, 255, .12);
+  border-top: 2px solid rgba(242, 238, 252, .22);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 9px; align-items: center; padding: 7px 10px; text-align: left; font: inherit;
+  background: rgba(10, 8, 18, .56); backdrop-filter: blur(14px) saturate(135%); -webkit-backdrop-filter: blur(14px) saturate(135%);
+  color: var(--sv); cursor: pointer;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.sh-step-btn:hover { color: var(--wh); background: rgba(18, 14, 28, .72); }
+.sh-step-btn b { grid-row: 1 / 3; font-family: var(--fh); font-size: 20px; font-weight: 500; line-height: 1; color: var(--md); }
+.sh-step-btn span { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-step-btn small { font-size: 11px; color: var(--mt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-stages-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 12px 8px 10px; min-height: 44px;
+  cursor: pointer; font-family: var(--fn); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--lm); background: rgba(185, 255, 46, .08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(185, 255, 46, .45);
+  transition: background .25s, color .25s;
+}
+.sh-stages-btn small { font-size: 9px; letter-spacing: .1em; color: var(--sv); padding-left: 8px; border-left: 1px solid var(--bd); }
+.sh-stages-btn:hover, .sh-stages-btn[aria-pressed="true"] { background: var(--lm); color: var(--bk); }
+.sh-stages-btn:hover small, .sh-stages-btn[aria-pressed="true"] small { color: rgba(6, 5, 9, .75); border-color: rgba(6, 5, 9, .3); }
+.sh-v img,.sh-v iframe {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh-v iframe {opacity:0}
+.sh-v.ready iframe {opacity:1}
+.sh-middle {display:none}
+.sh-range {touch-action:pan-y pinch-zoom;direction:ltr}
+.sh-lab {line-height:1.45}
+.sh-play {font:700 15px/1 system-ui}
+.sh-staging .sh-steps {display:flex}
+.sh-step-btn {font:500 12px/1.4 var(--fn);text-align:start}
+.sh-step-btn[aria-pressed="true"] {color:var(--ink);border-top-color:var(--lm);background:#0a0812d9}
+.sh-step-btn[aria-pressed="true"] b {color:var(--lm)}
+.sh-step-btn small {letter-spacing:0;text-transform:none;font-size:11px;color:var(--muted)}
+.monitor .sh-stages-btn {margin:10px}
+[dir=rtl] .sh-stages-btn {font-size:14px;letter-spacing:0}
+[dir=rtl] .sh-stages-btn small {border:0;border-right:1px solid;padding:0 8px 0 0;letter-spacing:0}
+@container (max-width:720px) {
+  .sh-steps {position:static;margin-top:6px;gap:4px}
+  .sh-step-btn {min-height:52px;padding:5px;grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px}
+  .sh-step-btn b {grid-row:auto;font:600 11px/1 var(--fn)}
+  .sh-step-btn span {font-size:9px;letter-spacing:.03em;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+  .sh-step-btn small {display:none}
+}
+@media(max-width:960px) {#breakdowns .grid {grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce) {.sh * {transition:none!important}}
+.sh-play::before {content:"";width:4px;height:13px;border-inline:4px solid currentColor}
+.sh-play.paused::before {width:0;height:0;border:7px solid transparent;border-right:none;border-left:11px solid currentColor}
+.breakdown .card span {display:inline-block;width:11px;height:11px;border-top:2px solid;border-right:2px solid;font-size:0;vertical-align:middle;position:relative;margin:0 4px}
+.breakdown .card span::before {content:"";position:absolute;right:0;top:-1px;width:14px;height:2px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}

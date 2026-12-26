@@ -124,7 +124,9 @@ ${marker}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(image)}">
 ${structured}<link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/css/work.css?v=1">
+<link rel="stylesheet" href="/css/work.css?v=1">${!p || p.group==='breakdowns' ? `
+<link rel="stylesheet" href="/css/compare.css?v=1">
+<script src="/js/compare.js?v=1" defer></script>` : ''}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RFC1F2L6NB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-RFC1F2L6NB')</script>
@@ -137,11 +139,37 @@ ${structured}<link rel="icon" href="/assets/favicon.svg">
 <a class="contact" href="${home}#contact">${tr('Contact','تواصل معي')} ↗</a></nav></header>`;
     output.set(url.slice(1)+'index.html',head+'\n<main>'+body+'</main>\n</body></html>\n');
   }
+  function comparison(p) {
+    const steps = p.steps || [];
+    const layer = (side,id,poster,crop=false) => `<div class="sh-v sh-${side}${crop?' crop-tb':''}" data-id="${id}" aria-hidden="true"><img loading="lazy" src="${esc(poster)}" alt=""></div>`;
+    const stageButtons = steps.map((step,i) => {
+      const label = tr(step,p.ar.steps[i]);
+      return `<button type="button" class="sh-step-btn" data-layer="${step.source || 'middle'}" aria-pressed="false" title="${esc(label.desc)}"><b>${esc(step.num)}</b><span dir="ltr">${esc(label.title)}</span><small>${esc(label.desc)}</small></button>`;
+    }).join('');
+    const middle = steps.find(step=>step.vimeoId);
+    return `<div class="sh" hidden>
+<div class="sh-media">
+<div class="sh-stage" dir="ltr">
+${layer('after',p.afterVimeoId,p.poster,p.afterCrop43)}
+${layer('before',p.beforeVimeoId,metadata[p.beforeVimeoId].poster,p.beforeCrop43)}
+${middle ? layer('middle',middle.vimeoId,metadata[middle.vimeoId].poster) : ''}
+<div class="sh-seam" aria-hidden="true"><span class="sh-grip"></span></div>
+<span class="sh-lab sh-lab-b">BEFORE</span><span class="sh-lab sh-lab-a">AFTER</span>
+<input class="sh-range" type="range" min="0" max="100" step="0.5" value="50" aria-label="${esc(titleOf(p))} — ${tr('Before and after','قبل وبعد')}">
+<button class="sh-play" type="button" data-play="${tr('Play comparison','تشغيل المقارنة')}" data-pause="${tr('Pause comparison','إيقاف المقارنة مؤقتاً')}"></button>
+</div>
+${steps.length ? `<div class="sh-steps" role="group" aria-label="${tr('Breakdown stages','مراحل التنفيذ')}">${stageButtons}</div>` : ''}
+</div>
+${steps.length ? `<button type="button" class="sh-stages-btn" aria-pressed="false" data-open="${tr('Watch the stages','شاهد المراحل')}" data-close="${tr('Exit stages','إغلاق المراحل')}"><span>${tr('Watch the stages','شاهد المراحل')}</span><small>${steps.length} ${tr('steps','مراحل')}</small></button>` : ''}
+</div>`;
+  }
+  const comparisonCard = p => `<div class="breakdown">${comparison(p)}
+<a class="card" href="${href(p)}"><div class="poster"><img loading="lazy" src="${esc(p.poster)}" alt=""></div><strong dir="auto">${esc(titleOf(p))} <span aria-hidden="true">↗</span></strong></a></div>`;
   const card = p => `<a class="card" href="${href(p)}"><div class="poster"><img loading="lazy" src="${esc(p.poster)}" alt="" width="${p.frame[0]}" height="${p.frame[1]}">${p.duration?'<span dir="ltr">'+esc(p.duration)+'</span>':''}</div><strong dir="auto">${esc(titleOf(p))}</strong></a>`;
   render(null,`<div class="intro"><h1>${index}</h1><nav>${groups.map(g=>link('#'+g[0],tr(g[2],g[3]))).join('')}</nav></div>
 ${groups.map(g=>{
     const items=media.filter(p=>p.group===g[0]);
-    return `<section id="${g[0]}"><h2>${esc(tr(g[2],g[3]))} <small dir="ltr">/ ${items.length}</small></h2><div class="grid">${items.map(card).join('\n')}</div></section>`;
+    return `<section id="${g[0]}"><h2>${esc(tr(g[2],g[3]))} <small dir="ltr">/ ${items.length}</small></h2><div class="grid">${items.map(g[0]==='breakdowns' ? comparisonCard : card).join('\n')}</div></section>`;
   }).join('\n')}`);
   for (const p of media) {
     const breakdown = p.group==='breakdowns';
@@ -161,8 +189,8 @@ ${groups.map(g=>{
     const service = services[p.cat] || services[p.group] || 'video-editing';
     const info = breakdown ? tr(p.does,p.ar.does) : p.software;
     render(p,`<article class="${vertical?'portrait':'wide'}">
-<div class="monitor"><div class="player" style="--ratio:${p.frame[0]/p.frame[1]}">${frame(p.id,titleOf(p))}</div>
-<div class="bar"><span dir="ltr">${breakdown ? tr('FINAL','النسخة النهائية') : esc(p.duration)}</span><i></i><button type="button" hidden data-copy="${tr('Link copied','تم نسخ الرابط')}">${tr('Copy link','نسخ الرابط')}</button></div></div>
+<div class="monitor">${breakdown ? comparison(p) : ''}<div class="player" style="--ratio:${p.frame[0]/p.frame[1]}">${frame(p.id,titleOf(p),breakdown)}</div>
+<div class="bar"><span dir="ltr">${breakdown ? `<button hidden type="button" class="sh-mode" data-compare="${tr('Compare','قارن')}" data-single="${tr('Separate players','عرض منفصل')}"></button>` : esc(p.duration)}</span><i></i><button type="button" hidden data-copy="${tr('Link copied','تم نسخ الرابط')}">${tr('Copy link','نسخ الرابط')}</button></div></div>
 <div class="notes"><small>${esc(category(p))}${p.year?' &nbsp; / &nbsp; '+esc(p.year):''}</small>
 <h1 dir="auto">${esc(titleOf(p))}</h1>
 <p>${esc(detail)}</p>
