@@ -2,7 +2,8 @@
 // poster, frame [width, height], or copy. Commit work/, ar/work/ and sitemap.xml.
 // For new IDs, add uploadDate and seconds from Vimeo oEmbed or YouTube's
 // public watch metadata to video-metadata.json. Supporting clips need a poster.
-// Preserve the reported local timestamp when the provider omits the offset.
+// Use an ISO 8601 upload time with its verified UTC offset. Vimeo oEmbed
+// omits the offset: cross-check the provider's dated metadata, not the build host.
 // No network calls. Without a slug, a video stays in the existing modal only.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -50,6 +51,8 @@ function playerURL(p, id) {
 function videoFor(p, id, name, description, url, main) {
   const { uploadDate, seconds, poster } = metadata[id] || {};
   const thumbnailUrl = main ? p.poster : poster;
+  if (!/(?:Z|[+-]\d{2}:\d{2})$/.test(uploadDate))
+    throw Error('Missing uploadDate time zone for '+id);
   if (!thumbnailUrl?.startsWith('https://') || !Number.isInteger(seconds) || seconds < 1 || seconds > 28800
     || !uploadDate?.includes('T') || !Number.isFinite(Date.parse(uploadDate)) || !name || !description || description.length > 2048)
     throw Error('Check video metadata for '+id);
